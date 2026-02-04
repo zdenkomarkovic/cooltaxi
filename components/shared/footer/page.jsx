@@ -29,7 +29,7 @@ const Footer = () => {
                   src={"/mts-logo.png"}
                   width={60}
                   height={30}
-                  alt={"logo"}
+                  alt="Taxi Niš MTS kontakt telefon 065/97 197 11"
                   className="bg-gray-100 p-2 rounded-lg"
                 />
               </a>
@@ -50,7 +50,7 @@ const Footer = () => {
                   src={"/yettel-logo.png"}
                   width={45}
                   height={40}
-                  alt={"logo"}
+                  alt="Taksi Niš Yettel kontakt telefon 069/197 11 11"
                   className="rounded-lg"
                 />
 
@@ -65,7 +65,7 @@ const Footer = () => {
                   src={"/a1-logo.png"}
                   width={37}
                   height={37}
-                  alt={"logo"}
+                  alt="Taxi Niš A1 kontakt telefon 060/32 197 11"
                   className="bg-gray-100 rounded-lg"
                 />
 

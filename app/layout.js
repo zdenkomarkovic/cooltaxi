@@ -16,9 +16,9 @@ const geistMono = localFont({
 });
 
 export const metadata = {
-  title: "Cool Taxi Niš - Pouzdan taxi prevoz 24/7 | Taksi Niš",
+  title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi ☎ 19711",
   description:
-    "Cool Taxi Niš - vodeća taksi firma u Nišu od 2000. godine. Brz, pouzdan i ekološki prevoz 24/7. Pozovite 19711 ili 065/97 197 11. Hibridna i električna vozila.",
+    "Taxi Niš ☎ 19711 - Cool Taxi, najbrži taksi prevoz u Nišu 24/7. Hibridna vozila, fiksne cene, besplatan prtljag. Pozovite odmah 065/97 197 11! Taxi sa tradicijom od 2000.",
   keywords: [
     "taksi niš",
     "cool taxi niš",
@@ -53,9 +53,9 @@ export const metadata = {
     canonical: "https://www.taxinis.rs/",
   },
   openGraph: {
-    title: "Cool Taxi Niš - Pouzdan taxi prevoz 24/7",
+    title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi ☎ 19711",
     description:
-      "Cool Taxi Niš - vodeća taksi firma u Nišu od 2000. godine. Brz, pouzdan i ekološki prevoz 24/7. Hibridna i električna vozila.",
+      "Najbrži taxi prevoz u Nišu! Hibridna vozila, fiksne cene, dostupni 24/7. Pozovite 19711 ili 065/97 197 11. Prvi taksi koji stiže!",
     url: "https://www.taxinis.rs",
     siteName: "Cool Taxi Niš",
     images: [
@@ -71,9 +71,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cool Taxi Niš - Pouzdan taxi prevoz 24/7",
+    title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi ☎ 19711",
     description:
-      "Cool Taxi Niš - vodeća taksi firma u Nišu od 2000. godine. Brz, pouzdan i ekološki prevoz 24/7.",
+      "Najbrži taxi prevoz u Nišu! Hibridna vozila, fiksne cene, dostupni 24/7. Pozovite 19711 ili 065/97 197 11.",
     images: ["/cool_logo.png"],
   },
   robots: {
@@ -147,7 +147,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "TaxiService",
+              "@type": ["TaxiService", "LocalBusiness"],
               name: "Cool Taxi Niš",
               description:
                 "Vodeća taksi firma u Nišu od 2000. godine. Brz, pouzdan i ekološki prevoz 24/7.",

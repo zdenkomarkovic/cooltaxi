@@ -37,8 +37,9 @@ const Aplikacija = () => {
                   src={"Google_Play.svg"}
                   width={250}
                   height={80}
-                  alt="cool taxi aplikacija"
+                  alt="Cool Taxi Niš Android aplikacija - preuzmite na Google Play"
                   className="w-[250px] h-[80px] mx-auto lg:w-[300px] lg:h-[80px]"
+                  loading="lazy"
                 />
                 <p className="lg:text-[20px] text-cool-green">
                   Preuzmite Cool taxi android aplikaciju
@@ -55,8 +56,9 @@ const Aplikacija = () => {
                   src={"App_Store.svg"}
                   width={250}
                   height={80}
-                  alt="cool taxi aplikacija"
+                  alt="Cool Taxi Niš iOS aplikacija - preuzmite na App Store"
                   className="w-[250px] h-[80px] mx-auto lg:w-[300px] lg:h-[90px]"
+                  loading="lazy"
                 />
                 <p className="lg:text-[20px] text-cool-green">
                   Preuzmite Cool taxi apple aplikaciju

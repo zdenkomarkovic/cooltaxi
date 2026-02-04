@@ -56,7 +56,7 @@ const PopularDestinations = () => {
             {popularDestinations.slice(0, 3).map((dest, index) => (
               <div
                 key={index}
-                className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow"
+                className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow"
               >
                 <div className="text-4xl mb-4 text-center">{dest.icon}</div>
                 <p className="text-xl font-bold mb-3 text-center text-gray-900">
@@ -72,7 +72,7 @@ const PopularDestinations = () => {
             {popularDestinations.slice(3).map((dest, index) => (
               <div
                 key={index}
-                className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow"
+                className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow"
               >
                 <div className="text-4xl mb-4 text-center">{dest.icon}</div>
                 <p className="text-xl font-bold mb-3 text-center text-gray-900">

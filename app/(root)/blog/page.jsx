@@ -2,12 +2,12 @@ import Link from "next/link";
 import Breadcrumb from "../../../components/shared/breadcrumb/page";
 
 export const metadata = {
-  title: "Blog - Cool Taxi Niš | Korisne informacije o taxi prevozu",
-  description: "Korisne informacije o taxi prevozu u Nišu, putnički saveti, informacije o aerodromima i turističkim destinacijama. Cool Taxi Niš blog.",
-  keywords: "taxi blog niš, putnički saveti niš, taxi informacije, aerodrom niš taxi, turističke destinacije niš",
+  title: "Blog Taxi Niš - Saveti za Taxi Prevoz | Cool Taxi Niš",
+  description: "Blog Taxi Niš - Saveti za taxi prevoz, informacije o cenama, aerodromima i destinacijama. Kako izabrati najbolji taksi u Nišu? Saznajte više! ☎ 19711",
+  keywords: "taxi blog niš, taksi blog niš, putnički saveti niš, taxi informacije, kako pozvati taxi niš, aerodrom niš taxi, taxi cene niš, taksi prevoz saveti",
   openGraph: {
-    title: "Blog - Cool Taxi Niš | Korisne informacije o taxi prevozu",
-    description: "Korisne informacije o taxi prevozu u Nišu, putnički saveti, informacije o aerodromima i turističkim destinacijama.",
+    title: "Blog Taxi Niš - Saveti za Taxi Prevoz | Cool Taxi",
+    description: "Saveti za taxi prevoz, informacije o cenama, aerodromima i destinacijama. Kako izabrati najbolji taksi u Nišu? Saznajte više!",
     url: 'https://www.taxinis.rs/blog',
     type: 'website',
   },

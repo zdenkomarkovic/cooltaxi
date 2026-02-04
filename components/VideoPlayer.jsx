@@ -47,7 +47,7 @@ export default function VideoPlayer() {
         Centrala <span className="text-cool-green  font-bold"> Cool taxi</span>{" "}
         radi 24/7 Dostupna nasim musterijama tokom celog dana i noci
       </h2>
-      <video ref={videoRef} controls width="100%" loop muted>
+      <video ref={videoRef} controls width="100%" loop muted preload="none" loading="lazy">
         <source src="/api/video" type="video/mp4" />
         Vaš pretraživač ne podržava video tag.
       </video>

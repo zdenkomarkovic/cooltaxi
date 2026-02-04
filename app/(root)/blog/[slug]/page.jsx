@@ -231,8 +231,41 @@ export default function BlogPostPage({ params }) {
     .slice(0, 3);
 
   return (
-    <div className="container mx-auto px-4 py-24">
-      <div className="max-w-4xl mx-auto">
+    <>
+      {/* Article Schema Markup */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": post.title,
+            "description": post.excerpt,
+            "image": `https://www.taxinis.rs${post.image}`,
+            "datePublished": post.date,
+            "dateModified": post.date,
+            "author": {
+              "@type": "Organization",
+              "name": "Cool Taxi Niš"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Cool Taxi Niš",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.taxinis.rs/logo.png"
+              }
+            },
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": `https://www.taxinis.rs/blog/${post.slug}`
+            }
+          })
+        }}
+      />
+
+      <div className="container mx-auto px-4 py-24">
+        <div className="max-w-4xl mx-auto">
         <nav className="mb-8">
           <Link href="/blog" className="text-cool-green hover:underline">
             ← Nazad na blog
@@ -293,5 +326,6 @@ export default function BlogPostPage({ params }) {
         </article>
       </div>
     </div>
+    </>
   );
 } 

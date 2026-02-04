@@ -10,7 +10,7 @@ const FAQ = () => {
     {
       question: "Koje su cene taxi vožnje u Nišu?",
       answer:
-        "Cene taxi vožnje u Nišu - start 150 RSD, 70 RSD po kilometru.",
+        "Cene taxi vožnje u Nišu - start 190 RSD, 70 RSD po kilometru. Cool Taxi Niš nudi transparentne cene bez skrivenih troškova.",
       link: "/cenovnik",
       linkText: "Pogledajte detaljni cenovnik",
     },
@@ -50,6 +50,16 @@ const FAQ = () => {
       question: "Da li možete rezervisati vožnju unapred?",
       answer:
         "Da, možete rezervisati vožnju unapred pozivom ili putem naše mobilne aplikacije.",
+    },
+    {
+      question: "Koliko brzo stiže taxi u Nišu?",
+      answer:
+        "Cool Taxi Niš garantuje brzo stizanje na vašu adresu. U proseku, naši vozači stižu za 5-10 minuta u zavisnosti od lokacije i saobraćajne gužve. Mi smo prvi taxi koji stiže na poziv u Nišu.",
+    },
+    {
+      question: "Kako pozvati taksi u Nišu?",
+      answer:
+        "Taksi u Nišu možete pozvati na nekoliko načina: pozivom na 19711, putem Viber aplikacije na 065/97 197 11, ili kroz našu Cool Taxi mobilnu aplikaciju dostupnu na Android i iOS uređajima.",
     },
   ];
 
