@@ -7,36 +7,31 @@ const PopularDestinations = () => {
       title: "Vožnje po Nišu i okolini",
       description: "Brzi taxi prevoz u Nišu i okolini",
       icon: "🏙️",
-      keywords: [
-        "taxi niš centar",
-        "taksi niš",
-        "prvi taxi niš",
-        "taxi vožnje niš",
-      ],
+      href: "/cenovnik",
     },
     {
       title: "Taxi Aerodrom",
       description: "Prevoz do svih aerodroma",
       icon: "✈️",
-      keywords: ["taxi aerodrom niš", "taksi aerodrom", "prvi taxi aerodrom"],
+      href: "/blog/taxi-beogradski-aerodrom",
     },
     {
       title: "Taxi Beograd",
       description: "Prevoz od Niša do Beograda",
       icon: "🏛️",
-      keywords: ["taxi beograd niš", "taksi beograd", "prvi taxi beograd"],
+      href: "/cenovnik",
     },
     {
       title: "Taxi Banje",
       description: "Prevoz do banja i planina",
       icon: "🏔️",
-      keywords: ["taxi banje niš", "taksi banje", "prvi taxi banje"],
+      href: "/blog/najbolje-banje-srbija-taxi",
     },
     {
       title: "Taxi 24/7",
       description: "Dostupni 24 sata dnevno",
       icon: "🕐",
-      keywords: ["taxi 24/7 niš", "taksi 24/7", "prvi taxi 24/7"],
+      href: "/blog/kako-izabrati-najbolji-taxi-nis",
     },
   ];
 
@@ -54,9 +49,10 @@ const PopularDestinations = () => {
 
           <div className="grid md:grid-cols-3 gap-6 mb-6">
             {popularDestinations.slice(0, 3).map((dest, index) => (
-              <div
+              <Link
+                href={dest.href}
                 key={index}
-                className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow"
+                className="block bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow"
               >
                 <div className="text-4xl mb-4 text-center">{dest.icon}</div>
                 <p className="text-xl font-bold mb-3 text-center text-gray-900">
@@ -65,14 +61,15 @@ const PopularDestinations = () => {
                 <p className="text-gray-600 text-center mb-4">
                   {dest.description}
                 </p>
-              </div>
+              </Link>
             ))}
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-12">
             {popularDestinations.slice(3).map((dest, index) => (
-              <div
+              <Link
+                href={dest.href}
                 key={index}
-                className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow"
+                className="block bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow"
               >
                 <div className="text-4xl mb-4 text-center">{dest.icon}</div>
                 <p className="text-xl font-bold mb-3 text-center text-gray-900">
@@ -81,7 +78,7 @@ const PopularDestinations = () => {
                 <p className="text-gray-600 text-center mb-4">
                   {dest.description}
                 </p>
-              </div>
+              </Link>
             ))}
           </div>
 

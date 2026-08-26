@@ -34,7 +34,7 @@ const Aplikacija = () => {
                 className="relative z-20"
               >
                 <Image
-                  src={"Google_Play.svg"}
+                  src={"/Google_Play.svg"}
                   width={250}
                   height={80}
                   alt="Cool Taxi Niš Android aplikacija - preuzmite na Google Play"
@@ -53,7 +53,7 @@ const Aplikacija = () => {
                 className="relative z-20"
               >
                 <Image
-                  src={"App_Store.svg"}
+                  src={"/App_Store.svg"}
                   width={250}
                   height={80}
                   alt="Cool Taxi Niš iOS aplikacija - preuzmite na App Store"

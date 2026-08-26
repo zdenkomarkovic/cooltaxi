@@ -1,4 +1,5 @@
 import About from "../../../components/about/page";
+import Aplikacija from "../../../components/aplikacija/page";
 import ButtonToTop from "../../../components/buttonToTop/page";
 import Hero from "../../../components/Hero/page";
 import FAQ from "../../../components/faq/page";
@@ -31,6 +32,7 @@ const Home = () => {
       <UvekCool />
       <About />
       <PopularDestinations />
+      <Aplikacija />
 
       <FAQ />
       <VideoPlayer />

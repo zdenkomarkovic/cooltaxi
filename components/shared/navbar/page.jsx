@@ -50,7 +50,7 @@ const Navbar = () => {
             src={"/logo.png"}
             width={60}
             height={20}
-            alt={"cool-logo"}
+            alt={"Cool Taxi Niš logo"}
             className="rounded-full "
           />
         </Link>

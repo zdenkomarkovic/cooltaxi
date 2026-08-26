@@ -87,9 +87,6 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "your-google-verification-code", // Dodajte svoj Google Search Console kod
-  },
   icons: {
     icon: "/logo.png",
     apple: "/apple-touch-icon.png",
@@ -119,21 +116,6 @@ export default function RootLayout({ children }) {
               gtag('config', 'G-FQKQL1F4XC');
             `,
           }}
-        />
-
-        {/* Google Search Console */}
-        <meta
-          name="google-site-verification"
-          content="your-google-verification-code"
-        />
-
-        {/* Bing Webmaster Tools */}
-        <meta name="msvalidate.01" content="your-bing-verification-code" />
-
-        {/* Yandex Webmaster */}
-        <meta
-          name="yandex-verification"
-          content="your-yandex-verification-code"
         />
 
         {/* Performance optimizations */}
