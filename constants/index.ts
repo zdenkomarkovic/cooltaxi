@@ -51,7 +51,6 @@ export const priceList = [
     cena: "8.000",
   },
   {
-  {
     pravac: "Vrnjačka Banja - Autoput",
     cena: "9.000",
   },
