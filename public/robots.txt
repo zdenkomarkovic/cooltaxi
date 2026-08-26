@@ -1,0 +1,11 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /api/
+
+# Host
+Host: https://www.taxinis.rs
+
+# Sitemaps
+Sitemap: https://www.taxinis.rs/sitemap.xml
