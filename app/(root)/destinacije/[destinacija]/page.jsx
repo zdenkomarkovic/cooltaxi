@@ -8,8 +8,9 @@ export function generateStaticParams() {
   return destinationDetails.map((d) => ({ destinacija: d.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const dest = destinationDetails.find((d) => d.slug === params.destinacija);
+export async function generateMetadata({ params }) {
+  const { destinacija } = await params;
+  const dest = destinationDetails.find((d) => d.slug === destinacija);
   if (!dest) return {};
 
   return {
@@ -28,8 +29,9 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function DestinacijaPage({ params }) {
-  const dest = destinationDetails.find((d) => d.slug === params.destinacija);
+export default async function DestinacijaPage({ params }) {
+  const { destinacija } = await params;
+  const dest = destinationDetails.find((d) => d.slug === destinacija);
 
   if (!dest) {
     notFound();
