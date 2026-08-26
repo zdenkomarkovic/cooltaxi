@@ -48,7 +48,7 @@ export default function VideoPlayer() {
         radi 24/7 Dostupna nasim musterijama tokom celog dana i noci
       </h2>
       <video ref={videoRef} controls width="100%" loop muted preload="none" loading="lazy">
-        <source src="/api/video" type="video/mp4" />
+        <source src="/South6015_V1-0081.mp4" type="video/mp4" />
         Vaš pretraživač ne podržava video tag.
       </video>
     </div>

@@ -7,9 +7,6 @@ module.exports = {
   priority: 0.7,
   exclude: ['/private/*'],
   robotsTxtOptions: {
-    additionalSitemaps: [
-      'https://www.taxinis.rs/sitemap.xml',
-    ],
     policies: [
       {
         userAgent: '*',

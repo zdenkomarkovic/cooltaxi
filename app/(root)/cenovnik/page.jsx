@@ -17,9 +17,9 @@ const Cenovnik = () => {
       <Breadcrumb />
       <div className="container px-[5px] lg:px-[40px]  mx-auto pt-[100px] lg:pt-[150px] pb-[50px] lg:pb-[70px]">
         <div className=" border-2 border-cool-green  rounded-3xl bg-gray-100 px-[5px] lg:px-[40px]  mx-auto py-[20px] lg:py-[50px]">
-          <h2 className="text-[45px] lg:text-[80px] text-center pb-[20px] lg:pb-[50px]  font-bold text-gray-900">
+          <h1 className="text-[45px] lg:text-[80px] text-center pb-[20px] lg:pb-[50px]  font-bold text-gray-900">
             Cenovnik <span className="text-cool-green">Cool</span> Taxi Niš
-          </h2>
+          </h1>
           <div className="flex flex-col-reverse lg:flex-row px-auto ">
             <div className="mx-auto">
               <div className="text-center text-[17px] lg:text-[34px] mb-[20px] flex justify-center gap-[15px] lg:gap-[100px] items-center">
