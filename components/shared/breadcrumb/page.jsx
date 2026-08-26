@@ -11,6 +11,12 @@ const Breadcrumb = () => {
     '/': 'Početna',
     '/cenovnik': 'Cenovnik',
     '/blog': 'Blog',
+    '/destinacije': 'Destinacije',
+    '/destinacije/beograd': 'Beograd',
+    '/destinacije/beograd-aerodrom': 'Beograd Aerodrom',
+    '/destinacije/vrnjacka-banja': 'Vrnjačka Banja',
+    '/destinacije/zlatibor': 'Zlatibor',
+    '/destinacije/kopaonik': 'Kopaonik',
   };
 
   // Ne prikazuj breadcrumb na početnoj stranici

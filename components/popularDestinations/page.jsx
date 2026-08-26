@@ -13,19 +13,19 @@ const PopularDestinations = () => {
       title: "Taxi Aerodrom",
       description: "Prevoz do svih aerodroma",
       icon: "✈️",
-      href: "/blog/taxi-beogradski-aerodrom",
+      href: "/destinacije/beograd-aerodrom",
     },
     {
       title: "Taxi Beograd",
       description: "Prevoz od Niša do Beograda",
       icon: "🏛️",
-      href: "/cenovnik",
+      href: "/destinacije/beograd",
     },
     {
       title: "Taxi Banje",
       description: "Prevoz do banja i planina",
       icon: "🏔️",
-      href: "/blog/najbolje-banje-srbija-taxi",
+      href: "/destinacije",
     },
     {
       title: "Taxi 24/7",
