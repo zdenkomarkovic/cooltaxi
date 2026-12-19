@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import { destinationDetails } from "../../constants";
+import DestIcon from "../shared/destIcon/page";
 
 const blogLinks = [
   {
@@ -17,6 +18,15 @@ const blogLinks = [
     label: "Najbolje banje u Srbiji i taxi prevoz",
   },
   { href: "/blog/ekoloski-taxi-prevoz", label: "Ekološki taxi prevoz" },
+  {
+    href: "/blog/taxi-aerodrom-nis-konstantin-veliki",
+    label: "Taxi do aerodroma Niš",
+  },
+  { href: "/blog/taxi-nis-skoplje-sofija", label: "Taxi Niš - Skoplje i Sofija" },
+  {
+    href: "/blog/cenovnik-taxi-nis-kako-se-racuna-cena",
+    label: "Koliko košta taxi u Nišu",
+  },
 ];
 
 const PopularDestinations = () => {
@@ -43,7 +53,9 @@ const PopularDestinations = () => {
                 href={`/destinacije/${d.slug}`}
                 className="card card-hover block p-6"
               >
-                <div className="mb-3 text-4xl">{d.icon}</div>
+                <div className="mb-4">
+                  <DestIcon slug={d.slug} />
+                </div>
                 <p className="text-lg font-bold text-ink">Taxi {d.name}</p>
                 <p className="mt-1 text-sm text-gray-600">
                   {d.duration} • {d.distance}

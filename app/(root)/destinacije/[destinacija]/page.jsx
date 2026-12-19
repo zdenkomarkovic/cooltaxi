@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FaPhoneAlt } from "react-icons/fa";
 import { destinationDetails } from "../../../../constants";
 import Breadcrumb from "../../../../components/shared/breadcrumb/page";
+import DestIcon from "../../../../components/shared/destIcon/page";
 
 export function generateStaticParams() {
   return destinationDetails.map((d) => ({ destinacija: d.slug }));
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }) {
       description: dest.metaDescription,
       url: `https://www.taxinis.rs/destinacije/${dest.slug}`,
       type: "website",
+      images: [{ url: 'https://www.taxinis.rs/cool_logo.png', width: 1675, height: 1675, alt: 'Cool Taxi Niš' }],
     },
   };
 }
@@ -82,8 +84,8 @@ export default async function DestinacijaPage({ params }) {
         <div className="container mx-auto px-4 pb-20 pt-10 lg:px-10 lg:pt-14">
           <div className="mx-auto max-w-4xl">
             <div className="text-center">
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-4xl shadow-soft">
-                {dest.icon}
+              <div className="mx-auto mb-5 flex w-fit rounded-2xl shadow-soft">
+                <DestIcon slug={dest.slug} size="h-16 w-16 text-3xl" />
               </div>
               <h1 className="text-4xl font-bold tracking-tight text-ink lg:text-6xl">
                 Taxi Niš{" "}
@@ -176,8 +178,9 @@ export default async function DestinacijaPage({ params }) {
                     href={`/destinacije/${rd.slug}`}
                     className="card card-hover flex items-center justify-between gap-3 px-5 py-4"
                   >
-                    <span className="font-semibold text-ink">
-                      {rd.icon} Taxi {rd.name}
+                    <span className="flex items-center gap-3 font-semibold text-ink">
+                      <DestIcon slug={rd.slug} size="h-10 w-10 text-lg" />
+                      Taxi {rd.name}
                     </span>
                     <span className="whitespace-nowrap font-bold text-cool-green-dark">
                       Cena u cenovniku →

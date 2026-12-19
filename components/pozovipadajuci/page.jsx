@@ -36,7 +36,7 @@ const PozoviPadajuci = () => {
 
   return (
     <div
-      className={`fixed bottom-5 right-4 z-40 flex flex-col items-end gap-3 transition-all duration-500 lg:right-8 ${
+      className={`fixed bottom-5 right-4 z-40 flex flex-col items-end gap-3 transition-all duration-500 lg:hidden ${
         showCallButton
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-10 opacity-0"

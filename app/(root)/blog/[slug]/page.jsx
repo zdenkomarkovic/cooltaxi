@@ -4,6 +4,92 @@ import Image from "next/image";
 
 const blogPosts = [
   {
+    slug: "taxi-aerodrom-nis-konstantin-veliki",
+    title: "Taxi do aerodroma Niš (Konstantin Veliki) - Kako se naručuje",
+    excerpt: "Taxi do aerodroma Konstantin Veliki u Nišu: koliko traje vožnja, kako naručiti taxi u svako doba i šta je uključeno u cenu.",
+    content: `
+      <p>Aerodrom <strong>Konstantin Veliki</strong> je udaljen oko 5 km od centra Niša, a <strong>taxi do aerodroma Niš</strong> traje otprilike 10 do 15 minuta, zavisno od saobraćaja. Evo kako da bez stresa stignete na let ili sačekate goste.</p>
+
+      <h2>Kako naručiti taxi do aerodroma u Nišu</h2>
+      <p>Pozovite <strong>19711</strong> ili jedan od mobilnih brojeva: 065/97 197 11 (MTS, Viber), 069/197 11 11 (Yettel) ili 060/32 197 11 (A1). <strong>Cool Taxi Niš</strong> radi 24 sata dnevno, pa se vožnja može naručiti i za rane jutarnje i kasne večernje letove.</p>
+
+      <h2>Koliko košta taxi do aerodroma</h2>
+      <p>Vožnja do aerodroma se obračunava po taksimetru: <strong>start 190 RSD i 70 RSD po kilometru</strong>. Prtljag se ne naplaćuje. Aktuelne cene za sve relacije pogledajte u <a href="/cenovnik">cenovniku</a>.</p>
+
+      <h2>Saveti za putnike</h2>
+      <ul>
+        <li>Naručite taxi unapred ako imate rani let, da bi vozilo bilo spremno u dogovoreno vreme.</li>
+        <li>Plaćanje je moguće gotovinom, karticom i preko računa za firme.</li>
+        <li>U vozilima je dostupan Wi-Fi, a ljubimci su dobrodošli.</li>
+      </ul>
+
+      <h2>Taxi iz aerodroma Niš do drugih gradova</h2>
+      <p>Iz aerodroma možete direktno nastaviti do Beograda, Vrnjačke Banje, Sokobanje, Zlatibora ili Kopaonika. Pogledajte sve <a href="/destinacije">taxi destinacije iz Niša</a> ili stranicu <a href="/destinacije/aerodrom-nis">taxi aerodrom Niš</a>.</p>
+    `,
+    date: "2026-12-19",
+    readTime: "3 min",
+    category: "Aerodromi",
+    image: "/cool_logo.png"
+  },
+  {
+    slug: "taxi-nis-skoplje-sofija",
+    title: "Taxi Niš - Skoplje i Sofija: prevoz preko granice",
+    excerpt: "Taxi iz Niša do Skoplja i Sofije: koliko traje putovanje, koja dokumenta su potrebna i kako rezervisati prevoz od vrata do vrata.",
+    content: `
+      <p>Putujete u Severnu Makedoniju ili Bugarsku? <strong>Taxi iz Niša do Skoplja i Sofije</strong> je udobna alternativa autobusu i vozu, bez presedanja i bez čekanja na polazak.</p>
+
+      <h2>Taxi Niš - Skoplje</h2>
+      <p>Put do Skoplja je dug oko 215 km, a vožnja traje otprilike <strong>2h 45min do 3h 30min</strong>, uz zadržavanje na graničnom prelazu. Prevoz je moguć do centra grada i do skopskog aerodroma. Više informacija na stranici <a href="/destinacije/skoplje">taxi Niš - Skoplje</a>.</p>
+
+      <h2>Taxi Niš - Sofija</h2>
+      <p>Do Sofije ima oko 160 km, a putovanje traje oko <strong>2h 30min do 3h</strong>, takođe uz granični prelaz. Vozimo i do centra i do aerodroma u Sofiji. Detalji su na stranici <a href="/destinacije/sofija">taxi Niš - Sofija</a>.</p>
+
+      <h2>Šta vam je potrebno za putovanje</h2>
+      <ul>
+        <li>Važeća putna isprava za sve putnike u vozilu.</li>
+        <li>Rezervacija unapred, da bismo uskladili polazak i dolazak.</li>
+        <li>Ponesite dokumenta za decu, ako putuju sa vama.</li>
+      </ul>
+
+      <h2>Cena i rezervacija</h2>
+      <p>Cene za Skoplje i Sofiju su fiksne i nalaze se u <a href="/cenovnik">cenovniku</a>, bez doplate za prtljag. Rezervišite pozivom na <strong>19711</strong> ili 065/97 197 11 (Viber), 24 sata dnevno.</p>
+    `,
+    date: "2026-12-19",
+    readTime: "4 min",
+    category: "Destinacije",
+    image: "/cool_logo.png"
+  },
+  {
+    slug: "cenovnik-taxi-nis-kako-se-racuna-cena",
+    title: "Koliko košta taxi u Nišu - Kako se računa cena vožnje",
+    excerpt: "Kako se obračunava cena taksija u Nišu: start 190 RSD, 70 RSD po kilometru, čekanje i fiksne cene za vožnje van grada.",
+    content: `
+      <p>Pitanje <strong>koliko košta taxi u Nišu</strong> ima jednostavan odgovor, jer <strong>Cool Taxi Niš</strong> ima jasnu tarifu bez skrivenih troškova.</p>
+
+      <h2>Cena vožnje po gradu</h2>
+      <ul>
+        <li><strong>Start vožnje:</strong> 190 RSD</li>
+        <li><strong>Cena po kilometru:</strong> 70 RSD</li>
+        <li><strong>Čekanje:</strong> 900 RSD po satu</li>
+        <li><strong>Prtljag:</strong> 0 RSD, ne naplaćuje se</li>
+      </ul>
+      <p>Cena se računa taksimetrom, pa tačno vidite koliko plaćate tokom cele vožnje.</p>
+
+      <h2>Fiksne cene van grada</h2>
+      <p>Za duže relacije, kao što su Beograd, Skoplje, Sofija, Vrnjačka Banja, Sokobanja, Zlatibor i Kopaonik, važe unapred utvrđene cene. Tako cenu znate pre polaska. Kompletan spisak je u <a href="/cenovnik">cenovniku</a>.</p>
+
+      <h2>Kako platiti</h2>
+      <p>U vozilima je moguće plaćanje karticom, a firme mogu plaćati i preko računa. Ako vam treba vožnja, pozovite <strong>19711</strong> ili pošaljite poruku na Viber 065/97 197 11.</p>
+
+      <h2>Kako dobiti povoljniju vožnju</h2>
+      <p>Najbolje je da za duže vožnje unapred rezervišete prevoz i da navedete tačnu adresu polaska i dolaska, da bi se izbeglo nepotrebno čekanje. Pogledajte i <a href="/destinacije">destinacije iz Niša</a>.</p>
+    `,
+    date: "2026-12-19",
+    readTime: "3 min",
+    category: "Saveti",
+    image: "/cool_logo.png"
+  },
+  {
     slug: "kako-izabrati-najbolji-taxi-nis",
     title: "Kako izabrati najbolji taxi u Nišu - Vodič za putnike",
     excerpt: "Saveti za izbor pouzdanog taxi prevoznika u Nišu. Šta treba da obratite pažnju pri naručivanju taxi vožnje.",
@@ -200,6 +286,9 @@ export async function generateMetadata({ params }) {
   return {
     title: `${post.title} | Cool Taxi Niš Blog`,
     description: post.excerpt,
+    alternates: {
+      canonical: `https://www.taxinis.rs/blog/${post.slug}`,
+    },
     keywords: `cool taxi niš, taxi niš, taksi niš, prvi taxi, prvi taksi, taxi prevoz niš, taxi cene niš, taxi aerodrom niš, taxi banje niš, ekološki taxi niš, blog taxi niš, putnički saveti niš`,
     openGraph: {
       title: post.title,

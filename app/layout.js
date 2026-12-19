@@ -26,9 +26,6 @@ export const metadata = {
     telephone: false,
   },
   metadataBase: new URL("https://www.taxinis.rs"),
-  alternates: {
-    canonical: "https://www.taxinis.rs/",
-  },
   openGraph: {
     title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi | Poziv 19711",
     description:
@@ -108,6 +105,8 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": ["TaxiService", "LocalBusiness"],
               name: "Cool Taxi Niš",
+              alternateName: ["COOL D.O.O.", "Cool Taxi"],
+              legalName: "Preduzeće za prevoz, trgovinu i posredovanje Cool d.o.o. Niš",
               description:
                 "Vodeća taksi firma u Nišu od 2000. godine. Brz, pouzdan i ekološki prevoz 24/7.",
               url: "https://www.taxinis.rs",
@@ -128,7 +127,7 @@ export default function RootLayout({ children }) {
                 longitude: 21.9035638,
               },
               hasMap:
-                "https://www.google.com/maps/place/Cool+Taxi+Ni%C5%A1/@43.3274182,21.9035638,17z",
+                "https://www.google.com/maps/place/COOL+D.O.O./@43.3274182,21.9035638,17z/data=!3m1!4b1!4m6!3m5!1s0x4755b0c9362cd831:0x36b51b92ffce100!8m2!3d43.3274182!4d21.9035638!16s%2Fg%2F11h6s251pr",
               openingHours: "Mo-Su 00:00-23:59",
               priceRange: "$$",
               serviceType: "Taxi Service",

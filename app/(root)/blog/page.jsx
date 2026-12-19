@@ -2,6 +2,9 @@ import Link from "next/link";
 import Breadcrumb from "../../../components/shared/breadcrumb/page";
 
 export const metadata = {
+  alternates: {
+    canonical: "https://www.taxinis.rs/blog",
+  },
   title: "Blog Taxi Niš - Saveti za Taxi Prevoz | Cool Taxi Niš",
   description: "Blog Taxi Niš - Saveti za taxi prevoz, informacije o cenama, aerodromima i destinacijama. Kako izabrati najbolji taksi u Nišu? Saznajte više! ☎ 19711",
   keywords: "taxi blog niš, taksi blog niš, putnički saveti niš, taxi informacije, kako pozvati taxi niš, aerodrom niš taxi, taxi cene niš, taksi prevoz saveti",
@@ -10,10 +13,38 @@ export const metadata = {
     description: "Saveti za taxi prevoz, informacije o cenama, aerodromima i destinacijama. Kako izabrati najbolji taksi u Nišu? Saznajte više!",
     url: 'https://www.taxinis.rs/blog',
     type: 'website',
-  },
+    images: [{ url: 'https://www.taxinis.rs/cool_logo.png', width: 1675, height: 1675, alt: 'Cool Taxi Niš' }],
+      },
 };
 
 const blogPosts = [
+  {
+    id: 10,
+    title: "Taxi do aerodroma Niš (Konstantin Veliki) - Kako se naručuje",
+    excerpt: "Taxi do aerodroma Konstantin Veliki u Nišu: koliko traje vožnja, kako naručiti taxi u svako doba i šta je uključeno u cenu.",
+    slug: "taxi-aerodrom-nis-konstantin-veliki",
+    date: "2026-12-19",
+    readTime: "3 min",
+    category: "Aerodromi"
+  },
+  {
+    id: 11,
+    title: "Taxi Niš - Skoplje i Sofija: prevoz preko granice",
+    excerpt: "Taxi iz Niša do Skoplja i Sofije: koliko traje putovanje, koja dokumenta su potrebna i kako rezervisati prevoz od vrata do vrata.",
+    slug: "taxi-nis-skoplje-sofija",
+    date: "2026-12-19",
+    readTime: "4 min",
+    category: "Destinacije"
+  },
+  {
+    id: 12,
+    title: "Koliko košta taxi u Nišu - Kako se računa cena vožnje",
+    excerpt: "Kako se obračunava cena taksija u Nišu: start 190 RSD, 70 RSD po kilometru, čekanje i fiksne cene za vožnje van grada.",
+    slug: "cenovnik-taxi-nis-kako-se-racuna-cena",
+    date: "2026-12-19",
+    readTime: "3 min",
+    category: "Saveti"
+  },
   {
     id: 1,
     title: "Kako izabrati najbolji taxi u Nišu - Vodič za putnike",

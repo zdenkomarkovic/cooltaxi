@@ -57,7 +57,7 @@ const UvekCool = () => {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
             <div key={title} className="card card-hover p-7">
-              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-mint text-cool-green-dark">
+              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-accent">
                 <Icon className="text-3xl" />
               </div>
               <h3 className="text-xl font-bold text-ink">{title}</h3>

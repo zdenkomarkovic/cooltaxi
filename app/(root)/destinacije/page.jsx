@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { destinationDetails } from "../../../constants";
 import Breadcrumb from "../../../components/shared/breadcrumb/page";
+import DestIcon from "../../../components/shared/destIcon/page";
 
 export const metadata = {
   title: "Taxi Destinacije iz Niša - Beograd, Skoplje, Sofija, Zlatibor | Cool Taxi",
@@ -12,10 +13,11 @@ export const metadata = {
   openGraph: {
     title: "Taxi Destinacije iz Niša - Cool Taxi",
     description:
-      "Cene i informacije za najpopularnije taxi destinacije iz Niša - Beograd, Aerodrom, Vrnjačka Banja, Zlatibor i Kopaonik.",
+      "Cene i informacije za najpopularnije taxi destinacije iz Niša - Beograd, aerodromi, Skoplje, Sofija, Vrnjačka Banja, Zlatibor, Kopaonik i druge.",
     url: "https://www.taxinis.rs/destinacije",
     type: "website",
-  },
+    images: [{ url: 'https://www.taxinis.rs/cool_logo.png', width: 1675, height: 1675, alt: 'Cool Taxi Niš' }],
+      },
 };
 
 export default function DestinacijePage() {
@@ -44,8 +46,8 @@ export default function DestinacijePage() {
                 href={`/destinacije/${dest.slug}`}
                 className="card card-hover block p-6"
               >
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-mint text-3xl">
-                  {dest.icon}
+                <div className="mb-4">
+                  <DestIcon slug={dest.slug} />
                 </div>
                 <p className="text-xl font-bold text-ink">Taxi {dest.name}</p>
                 <p className="mt-1 text-gray-600">

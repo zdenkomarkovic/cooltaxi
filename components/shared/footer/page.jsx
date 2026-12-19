@@ -44,7 +44,7 @@ const Footer = () => {
                   width={60}
                   height={30}
                   alt="Taxi Niš MTS kontakt telefon 065/97 197 11"
-                  className="ml-auto h-6 w-auto rounded bg-white p-1"
+                  className="h-6 w-auto rounded bg-white p-1"
                 />
               </a>
               <a href="tel:19711" className={rowClass}>
