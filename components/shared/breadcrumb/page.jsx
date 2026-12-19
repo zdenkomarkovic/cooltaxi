@@ -17,6 +17,12 @@ const Breadcrumb = () => {
     '/destinacije/vrnjacka-banja': 'Vrnjačka Banja',
     '/destinacije/zlatibor': 'Zlatibor',
     '/destinacije/kopaonik': 'Kopaonik',
+    '/destinacije/aerodrom-nis': 'Aerodrom Niš',
+    '/destinacije/skoplje': 'Skoplje',
+    '/destinacije/sofija': 'Sofija',
+    '/destinacije/sokobanja': 'Sokobanja',
+    '/destinacije/pirot': 'Pirot',
+    '/destinacije/novi-sad': 'Novi Sad',
   };
 
   // Ne prikazuj breadcrumb na početnoj stranici
@@ -46,21 +52,21 @@ const Breadcrumb = () => {
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="container mx-auto px-4 py-4 bg-white border-b mt-[80px] lg:mt-[100px]">
-        <ol className="flex items-center space-x-2 text-sm text-gray-600">
+      <nav aria-label="Breadcrumb" className="mt-16 border-b border-gray-100 bg-gray-50 py-3">
+        <ol className="container mx-auto flex flex-wrap items-center px-4 text-sm text-gray-600 lg:px-10">
           {breadcrumbs.map((breadcrumb, index) => (
             <li key={breadcrumb.path} className="flex items-center">
               {index > 0 && (
                 <span className="mx-2 text-gray-400">/</span>
               )}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-cool-green font-medium" aria-current="page">
+                <span className="text-cool-green-dark font-semibold" aria-current="page">
                   {breadcrumb.label}
                 </span>
               ) : (
                 <Link
                   href={breadcrumb.path}
-                  className="hover:text-cool-green transition-colors"
+                  className="hover:text-cool-green-dark transition-colors"
                 >
                   {breadcrumb.label}
                 </Link>

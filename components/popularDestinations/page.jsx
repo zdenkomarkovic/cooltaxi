@@ -1,101 +1,87 @@
 import React from "react";
 import Link from "next/link";
+import { FaArrowRight } from "react-icons/fa";
+import { destinationDetails } from "../../constants";
+
+const blogLinks = [
+  {
+    href: "/blog/kako-izabrati-najbolji-taxi-nis",
+    label: "Kako izabrati najbolji taxi u Nišu",
+  },
+  {
+    href: "/blog/taxi-beogradski-aerodrom",
+    label: "Taxi do Beogradskog aerodroma",
+  },
+  {
+    href: "/blog/najbolje-banje-srbija-taxi",
+    label: "Najbolje banje u Srbiji i taxi prevoz",
+  },
+  { href: "/blog/ekoloski-taxi-prevoz", label: "Ekološki taxi prevoz" },
+];
 
 const PopularDestinations = () => {
-  const popularDestinations = [
-    {
-      title: "Vožnje po Nišu i okolini",
-      description: "Brzi taxi prevoz u Nišu i okolini",
-      icon: "🏙️",
-      href: "/cenovnik",
-    },
-    {
-      title: "Taxi Aerodrom",
-      description: "Prevoz do svih aerodroma",
-      icon: "✈️",
-      href: "/destinacije/beograd-aerodrom",
-    },
-    {
-      title: "Taxi Beograd",
-      description: "Prevoz od Niša do Beograda",
-      icon: "🏛️",
-      href: "/destinacije/beograd",
-    },
-    {
-      title: "Taxi Banje",
-      description: "Prevoz do banja i planina",
-      icon: "🏔️",
-      href: "/destinacije",
-    },
-    {
-      title: "Taxi 24/7",
-      description: "Dostupni 24 sata dnevno",
-      icon: "🕐",
-      href: "/blog/kako-izabrati-najbolji-taxi-nis",
-    },
-  ];
-
   return (
-    <div className="bg-gray-50 py-16">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl lg:text-5xl font-bold text-center mb-4">
-            Popularne <span className="text-cool-green">taxi destinacije</span>
+    <section className="section-y bg-gray-50">
+      <div className="container mx-auto px-4 lg:px-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow">Rute i cene</p>
+          <h2 className="section-title">
+            Popularne{" "}
+            <span className="text-cool-green-dark">taxi destinacije</span>
           </h2>
-          <p className="text-lg text-gray-600 text-center mb-12">
+          <p className="section-lead mx-auto">
             Cool Taxi Niš - prvi taxi koji stiže na poziv. Pouzdan partner za
-            sve vaše putovanja. Brz, siguran i ekološki prevoz 24/7.
+            sva vaša putovanja. Brz, siguran i ekološki prevoz 24/7.
           </p>
+        </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-6">
-            {popularDestinations.slice(0, 3).map((dest, index) => (
+        <div className="mt-12">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {destinationDetails.map((d) => (
               <Link
-                href={dest.href}
-                key={index}
-                className="block bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow"
+                key={d.slug}
+                href={`/destinacije/${d.slug}`}
+                className="card card-hover block p-6"
               >
-                <div className="text-4xl mb-4 text-center">{dest.icon}</div>
-                <p className="text-xl font-bold mb-3 text-center text-gray-900">
-                  {dest.title}
+                <div className="mb-3 text-4xl">{d.icon}</div>
+                <p className="text-lg font-bold text-ink">Taxi {d.name}</p>
+                <p className="mt-1 text-sm text-gray-600">
+                  {d.duration} • {d.distance}
                 </p>
-                <p className="text-gray-600 text-center mb-4">
-                  {dest.description}
+                <p className="mt-3 font-semibold text-cool-green-dark">
+                  Cena u cenovniku
                 </p>
               </Link>
             ))}
           </div>
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
-            {popularDestinations.slice(3).map((dest, index) => (
+          <Link
+            href="/cenovnik"
+            className="mt-6 inline-flex items-center gap-2 font-semibold text-cool-green-dark hover:underline"
+          >
+            Kompletan cenovnik <FaArrowRight className="text-sm" />
+          </Link>
+        </div>
+
+        <div className="mt-16">
+          <h3 className="mb-5 text-2xl font-bold text-ink">Saveti i vodiči</h3>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {blogLinks.map((b) => (
               <Link
-                href={dest.href}
-                key={index}
-                className="block bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow"
+                key={b.href}
+                href={b.href}
+                className="card card-hover flex items-center justify-between gap-3 px-5 py-4 font-medium text-ink"
               >
-                <div className="text-4xl mb-4 text-center">{dest.icon}</div>
-                <p className="text-xl font-bold mb-3 text-center text-gray-900">
-                  {dest.title}
-                </p>
-                <p className="text-gray-600 text-center mb-4">
-                  {dest.description}
-                </p>
+                {b.label}
+                <FaArrowRight className="shrink-0 text-sm text-cool-green" />
               </Link>
             ))}
           </div>
-
-          <div className="text-center mt-8">
-            <p className="text-lg text-gray-700 mb-6">
-              Zainteresovani ste za naše usluge? Proverite naš cenovnik ili
-              pročitajte više o našim uslugama na blogu.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/blog"
-                className="inline-block border-2 border-cool-green text-cool-green px-8 py-3 rounded-lg hover:bg-cool-green hover:text-white transition-all font-semibold"
-              >
-                Pročitajte blog
-              </Link>
-            </div>
-          </div>
+          <Link
+            href="/blog"
+            className="mt-5 inline-flex items-center gap-2 font-semibold text-cool-green-dark hover:underline"
+          >
+            Pročitajte blog <FaArrowRight className="text-sm" />
+          </Link>
         </div>
       </div>
 
@@ -109,13 +95,14 @@ const PopularDestinations = () => {
             name: "Popularne taxi destinacije iz Niša",
             description:
               "Cool Taxi Niš - prvi taxi koji stiže na poziv. Pouzdan taxi prevoz do svih destinacija. Brz, siguran i ekološki prevoz 24/7.",
-            itemListElement: popularDestinations.map((dest, index) => ({
+            itemListElement: destinationDetails.map((d, index) => ({
               "@type": "ListItem",
               position: index + 1,
               item: {
                 "@type": "Service",
-                name: dest.title,
-                description: dest.description,
+                url: `https://www.taxinis.rs/destinacije/${d.slug}`,
+                name: `Taxi ${d.name}`,
+                description: d.shortLabel,
                 provider: {
                   "@type": "LocalBusiness",
                   name: "Cool Taxi Niš",
@@ -125,7 +112,7 @@ const PopularDestinations = () => {
           }),
         }}
       />
-    </div>
+    </section>
   );
 };
 

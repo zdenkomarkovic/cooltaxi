@@ -5,35 +5,26 @@ import { IoIosArrowUp } from "react-icons/io";
 const ButtonToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
 
-  const isBrowser = () => typeof window !== "undefined";
   const scrollToTop = () => {
-    if (!isBrowser()) return;
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleScroll = () => {
-    if (window.scrollY > 100) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
-
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const handleScroll = () => setIsVisible(window.scrollY > 400);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <button
-      className={` scrollToTopButton ${
+      type="button"
+      aria-label="Nazad na vrh stranice"
+      className={`scrollToTopButton ${
         isVisible ? "visible" : ""
-      }  fixed bottom-0 right-0 p-1 mr-6 mb-[71px] bg-gray-900 rounded-full z-50 font-bold text-white `}
+      } fixed bottom-24 left-4 z-30 rounded-full border border-gray-200 bg-white p-2 text-ink shadow-soft hover:border-cool-green lg:left-8`}
       onClick={scrollToTop}
     >
-      <IoIosArrowUp className=" text-[35px] text-primary" />
+      <IoIosArrowUp className="text-[26px]" />
     </button>
   );
 };

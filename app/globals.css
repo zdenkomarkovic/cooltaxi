@@ -4,79 +4,98 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI",
+    Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 3px;
-  height: 3px;
-  border-radius: 2px;
-  background-color: #12b504;
+::selection {
+  background: #bbf7d0;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background-color: #12b504;
-  width: 12px;
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 py-3.5 text-base font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cool-green;
+  }
+  .btn-primary {
+    @apply bg-cool-green-dark text-white shadow-lg shadow-green-900/20 hover:-translate-y-0.5 hover:bg-cool-green-deeper;
+  }
+  .btn-secondary {
+    @apply border border-gray-200 bg-white text-ink hover:border-cool-green hover:text-cool-green-dark;
+  }
+  .btn-viber {
+    @apply bg-[#7360f2] text-white shadow-lg shadow-purple-900/20 hover:-translate-y-0.5 hover:bg-[#5f4de0];
+  }
+  .card {
+    @apply rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-200;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-cool-green/40 hover:shadow-soft;
+  }
+  .section-y {
+    @apply py-16 lg:py-24;
+  }
+  .eyebrow {
+    @apply mb-3 text-sm font-semibold uppercase tracking-wider text-cool-green-dark;
+  }
+  .section-title {
+    @apply text-3xl font-bold tracking-tight text-ink lg:text-5xl;
+  }
+  .section-lead {
+    @apply mt-4 max-w-2xl text-lg text-gray-600;
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #12b504;
-  border-radius: 50px;
-  width: 12px;
+/* Stil clanaka na blogu (bez tailwind typography plugina) */
+.article h2 {
+  @apply mb-4 mt-10 text-2xl font-bold text-ink lg:text-3xl;
+}
+.article h3 {
+  @apply mb-3 mt-8 text-xl font-semibold text-ink lg:text-2xl;
+}
+.article p {
+  @apply mb-5 text-lg leading-relaxed text-gray-700;
+}
+.article ul {
+  @apply mb-6 list-disc space-y-2 pl-6 text-lg text-gray-700 marker:text-cool-green;
+}
+.article ol {
+  @apply mb-6 list-decimal space-y-2 pl-6 text-lg text-gray-700;
+}
+.article a {
+  @apply font-semibold text-cool-green-dark underline underline-offset-2 hover:text-cool-green-deeper;
+}
+.article strong {
+  @apply font-semibold text-ink;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #12b504;
-  width: 12px;
-}
-
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 8px;
-
-  background-color: #12b504;
-}
-html {
-  scroll-behavior: smooth;
-}
 .scrollToTopButton {
-  cursor: pointer;
   opacity: 0;
-  transition: opacity 0.6s ease-in-out;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
 }
 .scrollToTopButton.visible {
   opacity: 1;
+  pointer-events: auto;
 }
-.primary {
-  color: #ff7000;
-}
-.active {
-  color: #12b504;
-}
-@layer utilities {
-  .text-outline-white {
-    text-shadow: 0 0 5px white;
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  .text-outline-green {
-    text-shadow: 0 0 10px #12b504;
-  }
-  .text-outline-none {
-    text-shadow: 0 0 0px;
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

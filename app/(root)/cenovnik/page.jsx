@@ -3,7 +3,15 @@
 import { priceList } from "../../../constants";
 import React, { useState } from "react";
 import { IoSearchOutline } from "react-icons/io5";
+import { FaPhoneAlt } from "react-icons/fa";
 import Breadcrumb from "../../../components/shared/breadcrumb/page";
+
+const tariffs = [
+  { label: "Start", value: "190 RSD" },
+  { label: "Tarifa 1", value: "70 RSD po kilometru" },
+  { label: "Čekanje", value: "900 RSD / 1h" },
+  { label: "Prtljag", value: "0 RSD - ne naplaćuje se" },
+];
 
 const Cenovnik = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -15,93 +23,123 @@ const Cenovnik = () => {
   return (
     <div>
       <Breadcrumb />
-      <div className="container px-[5px] lg:px-[40px]  mx-auto pt-[100px] lg:pt-[150px] pb-[50px] lg:pb-[70px]">
-        <div className=" border-2 border-cool-green  rounded-3xl bg-gray-100 px-[5px] lg:px-[40px]  mx-auto py-[20px] lg:py-[50px]">
-          <h1 className="text-[45px] lg:text-[80px] text-center pb-[20px] lg:pb-[50px]  font-bold text-gray-900">
-            Cenovnik <span className="text-cool-green">Cool</span> Taxi Niš
-          </h1>
-          <div className="flex flex-col-reverse lg:flex-row px-auto ">
-            <div className="mx-auto">
-              <div className="text-center text-[17px] lg:text-[34px] mb-[20px] flex justify-center gap-[15px] lg:gap-[100px] items-center">
-                <label className="text-nowrap">Pretrazi destinaciju</label>
-                <div className="relative flex items-center w-[40%] lg:w-[40%]">
+      <div className="bg-gradient-to-b from-mint to-white">
+        <div className="container mx-auto px-4 pb-16 pt-10 lg:px-10 lg:pt-14">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">Cene i tarife</p>
+            <h1 className="section-title !text-4xl lg:!text-6xl">
+              Cenovnik <span className="text-cool-green-dark">Cool</span> Taxi
+              Niš
+            </h1>
+            <p className="section-lead mx-auto">
+              Fiksne cene za vožnje van Niša, bez skrivenih troškova. Za vožnje
+              u gradu važi taksimetar.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-8 lg:grid-cols-[1.6fr_1fr]">
+            <div className="card overflow-hidden">
+              <div className="border-b border-gray-100 p-4 lg:p-5">
+                <label className="relative block">
+                  <span className="sr-only">Pretraži destinaciju</span>
+                  <IoSearchOutline className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-xl text-gray-400" />
                   <input
                     type="text"
-                    placeholder="Search..."
+                    placeholder="Pretraži destinaciju..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full border-2 cursor-pointer border-gray-900 rounded-lg py-1 lg:px-4 pl-7 lg:pl-14 lg:text-[22px] placeholder-gray-500"
+                    className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-12 pr-4 text-lg outline-none transition-colors focus:border-cool-green focus:bg-white"
                   />
-                  <IoSearchOutline className="pointer-events-none text-gray-500 lg:text-[26px] absolute left-2 lg:left-5" />
-                </div>
+                </label>
               </div>
-              <div className="text-[18px] lg:text-[34px]">
-                <table className="mx-auto border-[2px] lg:border-[5px] border-gray-900">
-                  <thead>
-                    <tr className="text-center bg-gray-900 text-gray-100">
-                      <td className="lg:w-[82px] py-[3px] border-[1px]"> RB. </td>
-                      <td className="lg:w-[500px] py-[3px] border-[1px]">
-                        ČESTE DESTINACIJE
-                      </td>
-                      <td className="lg:w-[300px] py-[3px] border-[1px]">CENA</td>
+              <div className="max-h-[640px] overflow-y-auto">
+                <table className="w-full text-left text-base lg:text-lg">
+                  <thead className="sticky top-0 bg-ink text-sm uppercase tracking-wide text-gray-200">
+                    <tr>
+                      <th className="w-14 px-4 py-3 text-center font-semibold">
+                        RB.
+                      </th>
+                      <th className="px-4 py-3 font-semibold">
+                        Česte destinacije
+                      </th>
+                      <th className="px-4 py-3 text-right font-semibold">
+                        Cena
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {filteredPriceList.map((route, i) => {
-                      return (
-                        <tr
-                          key={i}
-                          className={`${
-                            i % 2 === 0 ? "bg-gray-50" : " bg-gray-100"
-                          } text-gray-800 hover:text-cool-green`}
+                    {filteredPriceList.map((route, i) => (
+                      <tr
+                        key={route.pravac}
+                        className="border-b border-gray-100 transition-colors odd:bg-white even:bg-gray-50/70 hover:bg-mint"
+                      >
+                        <td className="px-4 py-3 text-center text-gray-500">
+                          {i + 1}
+                        </td>
+                        <td className="px-4 py-3 font-medium text-ink">
+                          Niš - {route.pravac}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right font-bold text-cool-green-dark">
+                          {route.cena}{" "}
+                          <span className="text-sm font-semibold text-gray-500">
+                            RSD
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                    {filteredPriceList.length === 0 && (
+                      <tr>
+                        <td
+                          colSpan={3}
+                          className="px-4 py-10 text-center text-gray-500"
                         >
-                          <td className="lg:px-[30px] py-[3px] border-[1px] text-center">
-                            {i + 1}
-                          </td>
-                          <td className="px-[7px] lg:pl-[50px] py-[3px] border-[1px]  tracking-tighter lg:tracking-normal">
-                            Niš - {route.pravac}
-                          </td>
-                          <td className=" pl-[7px] lg:px-[50px] py-[3px] border-[1px]  tracking-tighter lg:tracking-normal">
-                            {route.cena}{" "}
-                            <span className="text-[16px] lg:text-[28px]">
-                              RSD
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })}
+                          Nema rezultata. Pozovite nas na 19711 za cenu vožnje.
+                        </td>
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>
             </div>
-            <div className="flex flex-col w-full lg:w-auto gap-[10px] mx-auto lg:gap-[20px] text-[26px] lg:text-[45px] pb-[20px] lg:pb-0">
-              <div className="flex lg:flex-col gap-[10px] lg:gap-[20px] ">
-                <div className=" w-[100%] border-[1px] rounded-lg text-center border-cool-green lg:px-[15px] lg:py-[8px]">
-                  <p className=" text-cool-green">Start</p>
-                  <p className="text-[15px] lg:text-[18px]">190 RSD</p>
-                </div>
-                <div className="w-[100%] border-[1px] rounded-lg text-center border-cool-green lg:px-[15px] lg:py-[8px]">
-                  <p className=" text-cool-green">Tarifa 1</p>
-                  <p className="text-[15px] lg:text-[18px]">
-                    70 RSD po kilometru
-                  </p>
-                </div>
+
+            <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+              <div className="grid grid-cols-2 gap-4">
+                {tariffs.map((t) => (
+                  <div key={t.label} className="card p-5">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-cool-green-dark">
+                      {t.label}
+                    </p>
+                    <p className="mt-1 font-bold text-ink">{t.value}</p>
+                  </div>
+                ))}
               </div>
-              <div className="flex lg:flex-col gap-[10px] lg:gap-[20px] text-[22px] lg:text-[45px]">
-                <div className="w-[50%] lg:w-full border-[1px] rounded-lg text-center border-cool-green lg:px-[15px] lg:py-[8px]">
-                  <p className=" text-cool-green">Cekanje</p>
-                  <p className="text-[15px] lg:text-[18px]">900 RSD - 1h</p>
-                </div>
-                <div className="w-[50%] lg:w-full border-[1px] rounded-lg text-center border-cool-green lg:px-[15px] lg:py-[8px]">
-                  <p className=" text-cool-green">Prtljag</p>
-                  <p className="text-[15px] lg:text-[18px]">
-                    0 RSD ne naplacuje se
-                  </p>
-                </div>
-              </div>
-              <p className="text-[15px] lg:text-[18px] md:w-[300px]"> <strong>Napomena:</strong> Trudimo se da sve cene budu tačne i ažurne, ali zadržavamo pravo na izmene. Za najnovije informacije molimo vas da nas kontaktirate.</p>
-            </div>
+              <a href="tel:19711" className="btn btn-primary w-full text-lg">
+                <FaPhoneAlt /> Pozovi 19711
+              </a>
+              <p className="text-sm leading-relaxed text-gray-500">
+                <strong className="text-gray-700">Napomena:</strong> Trudimo se
+                da sve cene budu tačne i ažurne, ali zadržavamo pravo na
+                izmene. Za najnovije informacije molimo vas da nas kontaktirate.
+              </p>
+            </aside>
           </div>
+
+          <section className="mx-auto mt-16 max-w-3xl">
+            <h2 className="text-2xl font-bold text-ink lg:text-3xl">
+              Kako se obračunava cena taksija u Nišu
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-gray-700">
+              Vožnja u gradu obračunava se po taksimetru: start 190 RSD, a
+              zatim 70 RSD po pređenom kilometru. Čekanje se naplaćuje 900 RSD
+              po satu, a prtljag se ne naplaćuje. Za vožnje van Niša važe fiksne
+              cene iz tabele iznad, koje su poznate unapred i ne zavise od
+              saobraćaja.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-gray-700">
+              Taxi možete pozvati 24 sata dnevno na broj 19711, na 065/97 197 11
+              (Viber) ili preko Cool Taxi aplikacije.
+            </p>
+          </section>
         </div>
       </div>
     </div>

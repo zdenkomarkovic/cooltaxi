@@ -56,55 +56,59 @@ export default function BlogPage() {
   return (
     <div>
       <Breadcrumb />
-      <div className="container mx-auto px-4 py-24">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl lg:text-6xl font-bold text-center mb-8">
-            Blog - <span className="text-cool-green">Cool Taxi Niš</span>
-          </h1>
-          
-          <p className="text-lg text-gray-600 text-center mb-12">
-            Korisne informacije o taxi prevozu, putnički saveti i sve što treba da znate o prevozu u Nišu i okolini.
-          </p>
+      <div className="bg-gradient-to-b from-mint to-white">
+        <div className="container mx-auto px-4 pb-20 pt-10 lg:px-10 lg:pt-14">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">Saveti i vodiči</p>
+            <h1 className="section-title !text-4xl lg:!text-6xl">
+              Blog -{" "}
+              <span className="text-cool-green-dark">Cool Taxi Niš</span>
+            </h1>
+            <p className="section-lead mx-auto">
+              Korisne informacije o taxi prevozu, putnički saveti i sve što
+              treba da znate o prevozu u Nišu i okolini.
+            </p>
+          </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
             {blogPosts.map((post) => (
-              <article key={post.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="bg-cool-green text-white px-3 py-1 rounded-full text-sm font-semibold">
-                      {post.category}
-                    </span>
-                    <span className="text-gray-500 text-sm">
-                      {new Date(post.date).toLocaleDateString('sr-RS')} • {post.readTime}
-                    </span>
-                  </div>
-                  
-                  <h2 className="text-xl font-bold mb-3 text-gray-900">
-                    <Link href={`/blog/${post.slug}`} className="hover:text-cool-green transition-colors">
-                      {post.title}
-                    </Link>
-                  </h2>
-                  
-                  <p className="text-gray-600 mb-4">
-                    {post.excerpt}
-                  </p>
-                  
-                  <Link 
-                    href={`/blog/${post.slug}`}
-                    className="text-cool-green font-semibold hover:underline"
-                  >
-                    Pročitaj više →
-                  </Link>
+              <article
+                key={post.id}
+                className="card card-hover flex flex-col p-7"
+              >
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <span className="rounded-full bg-mint px-3 py-1 text-sm font-semibold text-cool-green-dark">
+                    {post.category}
+                  </span>
+                  <span className="text-sm text-gray-500">
+                    {new Date(post.date).toLocaleDateString("sr-RS")} •{" "}
+                    {post.readTime}
+                  </span>
                 </div>
+
+                <h2 className="text-xl font-bold text-ink">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="transition-colors hover:text-cool-green-dark"
+                  >
+                    {post.title}
+                  </Link>
+                </h2>
+
+                <p className="mt-3 flex-1 text-gray-600">{post.excerpt}</p>
+
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="mt-5 font-semibold text-cool-green-dark hover:underline"
+                >
+                  Pročitaj više →
+                </Link>
               </article>
             ))}
           </div>
 
           <div className="mt-12 text-center">
-            <Link
-              href="/"
-              className="bg-cool-green text-white px-8 py-3 rounded-lg hover:bg-green-600 transition-colors font-semibold"
-            >
+            <Link href="/" className="btn btn-secondary">
               Nazad na početnu
             </Link>
           </div>
@@ -112,4 +116,4 @@ export default function BlogPage() {
       </div>
     </div>
   );
-} 
+}

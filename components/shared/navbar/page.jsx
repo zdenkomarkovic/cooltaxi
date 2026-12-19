@@ -6,71 +6,97 @@ import React, { useState } from "react";
 
 import { RxHamburgerMenu } from "react-icons/rx";
 import { AiOutlineClose } from "react-icons/ai";
+import { FaPhoneAlt } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
 
 const Navbar = () => {
-  const [dropdownMenu, setDropdownMenu] = useState(true);
-
-  const toggleDropdownMenu = () => {
-    setDropdownMenu((prev) => !prev);
-  };
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="bg-black bg-opacity-60 fixed left-0 right-0 top-0   text-white  z-50 text-[20px]">
-      <nav className="lg:hidden px-[5px] py-3 z-100 ">
-        <div onClick={toggleDropdownMenu} className="relative">
-          {dropdownMenu ? (
-            <RxHamburgerMenu className="text-white w-[50px] h-auto pl-5" />
-          ) : (
-            <AiOutlineClose className="text-white w-[50px] h-auto pl-5" />
-          )}
-          <div
-            className={` ${
-              dropdownMenu && "hidden"
-            } absolute flex flex-col mt-3 text-white w-full mx-auto  bg-black bg-opacity-90 rounded-b-3xl`}
-          >
-            {navbarLinks.map((link, i) => {
-              return (
-                <Link
-                  key={i}
-                  href={link.route}
-                  className="hover:text-cool-green px-5 py-[9px]"
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </nav>
-      <nav className="hidden container mx-auto px-[50px] py-[8px] lg:flex gap-[500px] z-100 items-center">
-        <Link href={"/"}>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/90 backdrop-blur-md">
+      <nav
+        aria-label="Glavna navigacija"
+        className="container mx-auto flex h-16 items-center justify-between px-4 lg:px-10"
+      >
+        <Link
+          href="/"
+          className="flex items-center gap-3"
+          onClick={() => setOpen(false)}
+        >
           <Image
-            src={"/logo.png"}
-            width={60}
-            height={20}
-            alt={"Cool Taxi Niš logo"}
-            className="rounded-full "
+            src="/logo.png"
+            width={40}
+            height={40}
+            alt="Cool Taxi Niš logo"
+            className="h-10 w-10 rounded-full"
           />
+          <span className="text-lg font-bold tracking-tight text-ink">
+            Cool <span className="text-cool-green-dark">Taxi</span> Niš
+          </span>
         </Link>
 
-        <div className="flex gap-5">
-          {navbarLinks.map((link, i) => {
-            return (
+        <div className="hidden items-center gap-8 lg:flex">
+          {navbarLinks.map((link, i) => (
+            <Link
+              key={i}
+              href={link.route}
+              target={link.target}
+              rel={link.rel}
+              className="font-medium text-gray-700 transition-colors hover:text-cool-green-dark"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <a
+            href="tel:19711"
+            className="btn btn-primary !px-5 !py-2.5"
+            aria-label="Pozovite Cool Taxi na 19711"
+          >
+            <FaPhoneAlt className="text-sm" /> 19711
+          </a>
+        </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href="tel:19711"
+            className="btn btn-primary !px-4 !py-2 text-sm"
+            aria-label="Pozovite Cool Taxi na 19711"
+          >
+            <FaPhoneAlt className="text-xs" /> 19711
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-expanded={open}
+            aria-label={open ? "Zatvori meni" : "Otvori meni"}
+            className="rounded-lg p-2 text-ink hover:bg-gray-100"
+          >
+            {open ? (
+              <AiOutlineClose className="h-6 w-6" />
+            ) : (
+              <RxHamburgerMenu className="h-6 w-6" />
+            )}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div className="border-t border-gray-100 bg-white shadow-soft lg:hidden">
+          <div className="container mx-auto flex flex-col px-4 py-3">
+            {navbarLinks.map((link, i) => (
               <Link
                 key={i}
                 href={link.route}
-                target={link.target}
-                rel={link.rel}
-                className="hover:text-cool-green"
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-3 text-lg font-medium text-gray-800 hover:bg-mint hover:text-cool-green-dark"
               >
                 {link.label}
               </Link>
-            );
-          })}
+            ))}
+          </div>
         </div>
-      </nav>
+      )}
     </header>
   );
 };

@@ -2,77 +2,71 @@ import React from "react";
 import { TfiMapAlt } from "react-icons/tfi";
 import { CiCreditCard2 } from "react-icons/ci";
 import { IoCarSportOutline } from "react-icons/io5";
-import { FaPaw } from "react-icons/fa6";
-import { FaWifi } from "react-icons/fa6";
+import { FaPaw, FaWifi } from "react-icons/fa6";
 import { PiPiggyBankLight } from "react-icons/pi";
+
+const features = [
+  {
+    icon: TfiMapAlt,
+    title: "Vožnje van grada",
+    text: "Vozimo do okolnih sela, gradova, do Beograda i dalje u inostranstvo.",
+  },
+  {
+    icon: CiCreditCard2,
+    title: "Plaćanje karticom",
+    text: "U našim vozilima postoji mogućnost plaćanja karticom.",
+  },
+  {
+    icon: IoCarSportOutline,
+    title: "Naša flota",
+    text: "Naša flota se sastoji većinski od hibridnih i električnih vozila.",
+  },
+  {
+    icon: PiPiggyBankLight,
+    title: "Plaćanje preko računa",
+    text: "Naše usluge možete platiti i preko računa.",
+  },
+  {
+    icon: FaWifi,
+    title: "Wi-Fi u vozilima",
+    text: "U svim našim vozilima imate mogućnost korišćenja Wi-Fi interneta.",
+  },
+  {
+    icon: FaPaw,
+    title: "Pet friendly",
+    text: "Vaši krzneni članovi porodice su dobrodošli.",
+  },
+];
 
 const UvekCool = () => {
   return (
-    <div className="px-[8px] lg:container lg:px-[50px] mx-auto text-gray-900 ">
-      <div className=" pb-[20px] lg:pb-[50px] px-[8px] lg:px-[50px] border-2 border-cool-green rounded-3xl my-[50px] lg:my-[100px] bg-gray-100">
-        <h2 className="text-[45px] lg:text-[80px] text-center py-[30px] lg:py-[80px] font-bold">
-          Uvek birajte <span className="text-cool-green">Cool</span> Taksi Niš
-        </h2>
-        <div className="flex flex-col lg:flex-row flex-wrap gap-[25px] lg:gap-[30px] mx-auto px-auto justify-center">
-          <div className="text-center flex flex-col gap-[3px] lg:gap-[15px] lg:w-[400px]">
-            <TfiMapAlt className="mx-auto text-cool-green text-[50px] lg:text-[80px]" />
-            <p className="text-[25px] lg:text-[30px] text-cool-green">
-              Voznje van grada
-            </p>
-            <p className="text-[18px] lg:text-[24px]">
-              Vozimo do okolnih sela, gradova, do Beograda i dalje u
-              inostaranstvo
-            </p>
-          </div>
-          <div className="text-center flex flex-col gap-[3px] lg:gap-[15px] lg:w-[400px]">
-            <CiCreditCard2 className="mx-auto text-cool-green text-[50px] lg:text-[80px]" />
-            <p className="text-[25px] lg:text-[30px] text-cool-green">
-              Placanje karticom
-            </p>
-            <p className="text-[18px] lg:text-[24px]">
-              U nasim vozilima postoji mogucnost placanja karticom
-            </p>
-          </div>
-          <div className="text-center flex flex-col gap-[3px] lg:gap-[15px] lg:w-[400px]">
-            <IoCarSportOutline className="mx-auto text-cool-green text-[50px] lg:text-[80px]" />
-            <p className="text-[25px] lg:text-[30px] text-cool-green">
-              Nasa flota
-            </p>
-            <p className="text-[18px] lg:text-[24px]">
-              Nasa flota se sastoji vecinski od hibridnih i elektricnih vozila
-            </p>
-          </div>
+    <section className="section-y bg-white">
+      <div className="container mx-auto px-4 lg:px-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow">Zašto mi</p>
+          <h2 className="section-title">
+            Uvek birajte <span className="text-cool-green-dark">Cool</span>{" "}
+            Taksi Niš
+          </h2>
+          <p className="section-lead mx-auto">
+            Udobna vožnja, jasne cene i usluga prilagođena vama - od kratke
+            vožnje po gradu do putovanja van zemlje.
+          </p>
+        </div>
 
-          <div className="text-center flex flex-col gap-[3px] lg:gap-[15px] lg:w-[400px]">
-            <PiPiggyBankLight className="mx-auto text-cool-green text-[50px] lg:text-[80px]" />
-            <p className="text-[25px] lg:text-[30px] text-cool-green">
-              Placanje preko racuna
-            </p>
-            <p className="text-[18px] lg:text-[24px]">
-              Nase usluge mozete platiti i preko racuna
-            </p>
-          </div>
-          <div className="text-center flex flex-col gap-[3px] lg:gap-[15px] lg:w-[400px]">
-            <FaWifi className="mx-auto text-cool-green text-[50px] lg:text-[80px]" />
-            <p className="text-[25px] lg:text-[30px] text-cool-green">
-              Wi Fi U vozilima
-            </p>
-            <p className="text-[18px] lg:text-[24px]">
-              U svim nasim vozilima imate mogucnost koriscenja Wi Fi interneta
-            </p>
-          </div>
-          <div className="text-center flex flex-col gap-[3px] lg:gap-[15px] lg:w-[400px]">
-            <FaPaw className="mx-auto text-cool-green text-[50px] lg:text-[80px]" />
-            <p className="text-[25px] lg:text-[30px] text-cool-green">
-              Pet frendly
-            </p>
-            <p className="text-[18px] lg:text-[24px]">
-              Vasi krzneni clanovi porodice su dobrodosli
-            </p>
-          </div>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="card card-hover p-7">
+              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-mint text-cool-green-dark">
+                <Icon className="text-3xl" />
+              </div>
+              <h3 className="text-xl font-bold text-ink">{title}</h3>
+              <p className="mt-2 leading-relaxed text-gray-600">{text}</p>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

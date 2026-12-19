@@ -17,7 +17,7 @@ const FAQ = () => {
     {
       question: "Da li Cool Taxi radi 24/7?",
       answer:
-        "Da, Cool Taxi Niš radi 24 sata dnevno, 7 dana u nedelji. Možete nas pozvati u bilo koje doba dana i noći i uvek smo prvi taxi na adresi .",
+        "Da, Cool Taxi Niš radi 24 sata dnevno, 7 dana u nedelji. Možete nas pozvati u bilo koje doba dana i noći i uvek smo prvi taxi na adresi.",
     },
     {
       question: "Koji su brojevi za poziv Cool Taxi Niš?",
@@ -68,59 +68,68 @@ const FAQ = () => {
   };
 
   return (
-    <div className=" py-16">
-      <div className="container mx-auto px-4">
-        <h2 className="text-4xl lg:text-6xl font-bold text-center mb-12">
-          Često postavljena <span className="text-cool-green">pitanja</span>
-        </h2>
+    <section className="section-y bg-white">
+      <div className="container mx-auto px-4 lg:px-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="section-title">
+            Često postavljena{" "}
+            <span className="text-cool-green-dark">pitanja</span>
+          </h2>
+        </div>
 
-        <div className="max-w-4xl mx-auto">
-          {faqData.map((faq, index) => (
-            <div key={index} className="mb-4">
-              <button
-                onClick={() => toggleFAQ(index)}
-                className="w-full bg-gray-100 p-6 text-left rounded-lg shadow-md hover:shadow-lg transition-shadow focus:outline-none focus:ring-2 focus:ring-cool-green"
-                aria-expanded={openIndex === index}
-                aria-controls={`faq-answer-${index}`}
+        <div className="mx-auto mt-12 max-w-3xl space-y-3">
+          {faqData.map((faq, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div
+                key={index}
+                className={`card overflow-hidden ${
+                  isOpen ? "border-cool-green/50 shadow-md" : ""
+                }`}
               >
-                <div className="flex justify-between items-center">
-                  <p className="text-lg lg:text-xl font-semibold text-gray-900 pr-4">
+                <button
+                  onClick={() => toggleFAQ(index)}
+                  className="flex w-full items-center justify-between gap-4 p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cool-green lg:p-6"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${index}`}
+                >
+                  <span className="text-lg font-semibold text-ink">
                     {faq.question}
-                  </p>
+                  </span>
                   <span
-                    className={`text-cool-green text-2xl transition-transform ${
-                      openIndex === index ? "rotate-45" : ""
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint text-xl font-bold text-cool-green-dark transition-transform duration-300 ${
+                      isOpen ? "rotate-45" : ""
                     }`}
+                    aria-hidden="true"
                   >
                     +
                   </span>
-                </div>
-              </button>
+                </button>
 
-              <div
-                id={`faq-answer-${index}`}
-                className={`bg-white mt-2 rounded-lg shadow-md overflow-hidden transition-all duration-300 ${
-                  openIndex === index
-                    ? "max-h-96 opacity-100"
-                    : "max-h-0 opacity-0"
-                }`}
-              >
-                <div className="p-6 text-gray-700">
-                  {faq.answer}
-                  {faq.link && (
-                    <div className="mt-3">
-                      <Link
-                        href={faq.link}
-                        className="text-cool-green hover:underline font-semibold"
-                      >
-                        {faq.linkText} →
-                      </Link>
-                    </div>
-                  )}
+                <div
+                  id={`faq-answer-${index}`}
+                  className={`overflow-hidden transition-all duration-300 ${
+                    isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                  }`}
+                >
+                  <div className="px-5 pb-6 leading-relaxed text-gray-600 lg:px-6">
+                    {faq.answer}
+                    {faq.link && (
+                      <div className="mt-3">
+                        <Link
+                          href={faq.link}
+                          className="font-semibold text-cool-green-dark hover:underline"
+                        >
+                          {faq.linkText} →
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -142,7 +151,7 @@ const FAQ = () => {
           }),
         }}
       />
-    </div>
+    </section>
   );
 };
 

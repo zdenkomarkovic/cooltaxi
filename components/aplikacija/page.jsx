@@ -1,74 +1,79 @@
 import Image from "next/image";
 import React from "react";
+import { FaCheck } from "react-icons/fa";
+
+const steps = [
+  "Klikom na dugme preuzmite našu aplikaciju i instalirajte je na telefonu.",
+  "Sasvim jednostavno naručite vožnju i pratite gde se nalazi vozilo i kojom brzinom dolazi.",
+  "U svakom trenutku znate gde je vaše vozilo i koliko mu treba da dođe do vas.",
+  "Izađite da sačekate vozilo tek kada vidite da se približilo.",
+];
 
 const Aplikacija = () => {
   return (
-    <div className="container mx-auto px-[8px] lg:px-[50px] text-gray-900">
-      <div className=" pb-[20px] lg:pb-[50px] px-[8px] lg:px-[50px] border-2 border-cool-green rounded-3xl my-[50px] lg:my-[100px] bg-gray-100">
-        <h2 className="text-[45px] lg:text-[80px] text-center py-[30px] lg:py-[80px] font-bold">
-          <span className="text-cool-green">Cool</span> Taksi Niš aplikacija
-        </h2>
-        <div className="flex flex-col-reverse gap-1 lg:flex-row justify-around items-center ">
-          <div className=" flex flex-col lg:gap-3">
-            <p className="text-[20px] lg:text-[24px]">
-              - Klikom na dugme preuzmite nasu aplikaciju i instalirajte na
-              vasem telefonu.
-            </p>
-            <p className="text-[20px] lg:text-[24px]">
-              - Sasvim jednostavno narucite voznju i pratite gde se nalazi
-              vozilo i kojom brzinom dolazi.
-            </p>
-            <p className="text-[20px] lg:text-[24px]">
-              - U svakom trenutku znate gde je vase vozilo i koliko mu treba da
-              dodje do vas.
-            </p>
-            <p className="text-[20px] lg:text-[24px]">
-              - Izadjite da sacekate vozilo, tek kada vidite da se priblizilo
-            </p>
-          </div>
-          <div>
-            <div className=" relative z-20 text-center  pb-4">
+    <section className="section-y bg-white">
+      <div className="container mx-auto px-4 lg:px-10">
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-cool-green-dark to-emerald-950 p-8 text-white shadow-soft lg:p-16">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cool-green/30 blur-3xl" />
+          <div className="relative grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
+            <div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-green-200">
+                Mobilna aplikacija
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight lg:text-5xl">
+                Cool Taksi Niš aplikacija
+              </h2>
+              <ul className="mt-8 space-y-4">
+                {steps.map((step) => (
+                  <li key={step} className="flex gap-3 text-lg text-green-50">
+                    <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/20">
+                      <FaCheck className="text-xs" />
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-col items-center gap-4">
               <a
                 href="https://play.google.com/store/apps/details?id=com.AMEGA.cnis&pcampaignid=web_share"
-                target={"_blank"}
-                className="relative z-20"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block transition-transform hover:scale-105"
               >
                 <Image
                   src={"/Google_Play.svg"}
                   width={250}
                   height={80}
                   alt="Cool Taxi Niš Android aplikacija - preuzmite na Google Play"
-                  className="w-[250px] h-[80px] mx-auto lg:w-[300px] lg:h-[80px]"
+                  className="h-[72px] w-[240px]"
                   loading="lazy"
                 />
-                <p className="lg:text-[20px] text-cool-green">
-                  Preuzmite Cool taxi android aplikaciju
-                </p>
               </a>
-            </div>
-            <div className=" relative z-20 text-center pb-4 ">
               <a
                 href="https://apps.apple.com/us/app/cool-taxi-ni%C5%A1/id6478986375"
-                target={"_blank"}
-                className="relative z-20"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block transition-transform hover:scale-105"
               >
                 <Image
                   src={"/App_Store.svg"}
                   width={250}
                   height={80}
                   alt="Cool Taxi Niš iOS aplikacija - preuzmite na App Store"
-                  className="w-[250px] h-[80px] mx-auto lg:w-[300px] lg:h-[90px]"
+                  className="h-[72px] w-[240px]"
                   loading="lazy"
                 />
-                <p className="lg:text-[20px] text-cool-green">
-                  Preuzmite Cool taxi apple aplikaciju
-                </p>
               </a>
+              <p className="text-center text-sm text-green-100">
+                Preuzmite Cool Taxi aplikaciju za Android ili iPhone
+              </p>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

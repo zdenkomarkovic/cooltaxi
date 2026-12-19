@@ -1,18 +1,28 @@
 /** @type {import('next-sitemap').IConfig} */
+
+// Datum poslednje stvarne izmene sadrzaja po stranici (YYYY-MM-DD).
+// Azuriraj datum samo kada se sadrzaj stranice zaista promeni.
+const DEFAULT_LASTMOD = "2026-12-02";
+const lastmodByPath = {
+  "/": "2026-12-19",
+  "/cenovnik": "2026-12-19",
+  "/destinacije": "2026-12-19",
+  "/destinacije/aerodrom-nis": "2026-12-19",
+  "/destinacije/skoplje": "2026-12-19",
+  "/destinacije/sofija": "2026-12-19",
+  "/destinacije/sokobanja": "2026-12-19",
+  "/destinacije/pirot": "2026-12-19",
+  "/destinacije/novi-sad": "2026-12-19",
+};
+
 module.exports = {
   siteUrl: "https://www.taxinis.rs",
-  generateRobotsTxt: true,
+  // robots.txt generise app/robots.js
+  generateRobotsTxt: false,
   sitemapSize: 5000,
-  changefreq: 'weekly',
-  priority: 0.7,
-  exclude: ['/private/*'],
-  robotsTxtOptions: {
-    policies: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/private/', '/api/'],
-      },
-    ],
-  },
+  exclude: ["/private/*"],
+  transform: async (config, path) => ({
+    loc: path,
+    lastmod: `${lastmodByPath[path] || DEFAULT_LASTMOD}T00:00:00.000Z`,
+  }),
 };

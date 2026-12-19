@@ -1,7 +1,7 @@
 export const navbarLinks = [
   {
     route: "/",
-    label: "Pocetna",
+    label: "Početna",
     target: "",
     rel: "",
   },
@@ -120,6 +120,114 @@ export const destinationDetails = [
       "Relacija Niš - Kopaonik duga je oko 130 kilometara, a vožnja traje otprilike sat i 45 minuta do dva sata. Tokom zimske sezone naši vozači vode računa o uslovima na putu i biraju najbezbedniju rutu.",
       "Fiksna cena vožnje iznosi 8.800 RSD, bez skrivenih troškova. Skijašku opremu i prtljag nosite besplatno, a naša hibridna i električna vozila obezbeđuju udobnu vožnju do planine.",
       "Rezervišite prevoz unapred za dolazak ili odlazak sa Kopaonika pozivom na 19711 ili 065/97 197 11 - dostupni smo 24/7, tokom cele sezone.",
+    ],
+  },
+  {
+    slug: "aerodrom-nis",
+    name: "Aerodrom Niš",
+    shortLabel: "Taxi Niš - Aerodrom Konstantin Veliki",
+    icon: "🛫",
+    price: "",
+    distance: "≈ 5 km",
+    duration: "≈ 10 - 15 min",
+    metaDescription:
+      "Taxi Aerodrom Niš (Konstantin Veliki) ☎ 19711 - Brz transfer od i do aerodroma, cenu pogledajte u cenovniku. Dostupni 24/7, besplatan prtljag.",
+    intro:
+      "Aerodrom Konstantin Veliki nalazi se nadomak Niša, a Cool Taxi Niš vas do njega vozi brzo i bez čekanja - bilo da letite ili nekoga dočekujete.",
+    paragraphs: [
+      "Aerodrom je udaljen oko 5 kilometara od centra grada, pa vožnja traje desetak do petnaest minuta. Cenu vožnje pogledajte u našem cenovniku - bez skrivenih troškova i bez doplate za prtljag.",
+      "Za rane jutarnje i kasne večernje letove preporučujemo da vožnju rezervišete unapred. Vozač dolazi na dogovorenu adresu u dogovoreno vreme, a mi radimo 24 sata dnevno, svakog dana u godini.",
+      "Ako dolazite avionom, pozovite nas po sletanju na 19711 ili 065/97 197 11 i taxi će vas sačekati. Za prevoz do drugih aerodroma pogledajte i Beograd Aerodrom, Skoplje i Sofiju.",
+    ],
+  },
+  {
+    slug: "skoplje",
+    name: "Skoplje",
+    shortLabel: "Taxi Niš - Skoplje",
+    icon: "🌍",
+    price: "",
+    distance: "≈ 215 km",
+    duration: "≈ 2h 45min - 3h 30min",
+    metaDescription:
+      "Taxi Niš - Skoplje ☎ 19711 - Fiksna cena u cenovniku. Siguran prevoz do Skoplja preko Preševa, vožnja od vrata do vrata, dostupni 24/7.",
+    intro:
+      "Cool Taxi Niš vozi i van granica Srbije - do Skoplja stižete udobno, bez presedanja i bez zavisnosti od reda vožnje autobusa.",
+    paragraphs: [
+      "Put od Niša do Skoplja dug je oko 215 kilometara i traje otprilike tri sata, uz zadržavanje na graničnom prelazu. Pri putovanju je potrebna važeća putna isprava za sve putnike.",
+      "Cena vožnje je fiksna i nalazi se u cenovniku, bez doplate za prtljag. Vozimo hibridnim i električnim vozilima, a polazak možete dogovoriti za bilo koje doba dana ili noći.",
+      "Rezervišite prevoz do Skoplja ili do skopskog aerodroma pozivom na 19711 ili 065/97 197 11 - dostupni smo 24/7.",
+    ],
+  },
+  {
+    slug: "sofija",
+    name: "Sofija",
+    shortLabel: "Taxi Niš - Sofija",
+    icon: "🌍",
+    price: "",
+    distance: "≈ 160 km",
+    duration: "≈ 2h 30min - 3h",
+    metaDescription:
+      "Taxi Niš - Sofija ☎ 19711 - Fiksna cena u cenovniku, i do centra i do aerodroma Sofija. Siguran prevoz preko Dimitrovgrada, dostupni 24/7.",
+    intro:
+      "Za poslovna putovanja, letove sa sofijskog aerodroma ili posete Bugarskoj, Cool Taxi Niš vas vozi direktno od adrese u Nišu do Sofije.",
+    paragraphs: [
+      "Relacija Niš - Sofija duga je oko 160 kilometara i vozi se preko Dimitrovgrada, a traje otprilike dva i po sata do tri sata, uz zadržavanje na granici. Za prelazak granice potrebna je važeća putna isprava.",
+      "Cena vožnje do centra Sofije i do aerodroma Sofija je fiksna i nalazi se u cenovniku. Prtljag ne naplaćujemo, a vozila su hibridna i električna.",
+      "Rezervišite vožnju pozivom na 19711 ili 065/97 197 11. Radimo 24 sata dnevno, pa možemo da prilagodimo polazak vremenu vašeg leta.",
+    ],
+  },
+  {
+    slug: "sokobanja",
+    name: "Sokobanja",
+    shortLabel: "Taxi Niš - Sokobanja",
+    icon: "♨️",
+    price: "",
+    distance: "≈ 60 km",
+    duration: "≈ 50min - 1h",
+    metaDescription:
+      "Taxi Niš - Sokobanja ☎ 19711 - Fiksna cena u cenovniku. Udoban prevoz do Sokobanje, idealan za odmor i lečenje, dostupni 24/7.",
+    intro:
+      "Sokobanja je omiljeno mesto za odmor i lečenje, a Cool Taxi Niš vas do nje vozi direktno, bez presedanja i čekanja autobusa.",
+    paragraphs: [
+      "Do Sokobanje je oko 60 kilometara, a vožnja traje otprilike sat vremena. Cena je fiksna i nalazi se u cenovniku, bez doplate za prtljag.",
+      "Hibridna i električna vozila omogućavaju tihu i udobnu vožnju, što je posebno važno starijim putnicima i onima koji putuju na lečenje.",
+      "Prevoz možete rezervisati za dolazak i za povratak pozivom na 19711 ili 065/97 197 11 - dostupni smo 24/7.",
+    ],
+  },
+  {
+    slug: "pirot",
+    name: "Pirot",
+    shortLabel: "Taxi Niš - Pirot",
+    icon: "🏘️",
+    price: "",
+    distance: "≈ 70 km",
+    duration: "≈ 1h",
+    metaDescription:
+      "Taxi Niš - Pirot ☎ 19711 - Fiksna cena u cenovniku. Brz i siguran prevoz od vrata do vrata, dostupni 24/7, besplatan prtljag.",
+    intro:
+      "Cool Taxi Niš redovno vozi na relaciji Niš - Pirot, za poslovne puteve, posete porodici ili povezivanje sa putovanjem ka Bugarskoj.",
+    paragraphs: [
+      "Put do Pirota dug je oko 70 kilometara i traje približno sat vremena. Cena vožnje je fiksna i nalazi se u cenovniku, bez skrivenih troškova i bez doplate za prtljag.",
+      "Vozimo hibridnim i električnim vozilima novije proizvodnje. Možete rezervisati vožnju u jednom pravcu ili u oba, za tačno određeno vreme.",
+      "Pozovite nas na 19711 ili 065/97 197 11 - radimo 24 sata dnevno.",
+    ],
+  },
+  {
+    slug: "novi-sad",
+    name: "Novi Sad",
+    shortLabel: "Taxi Niš - Novi Sad",
+    icon: "🏛️",
+    price: "",
+    distance: "≈ 340 km",
+    duration: "≈ 3h 30min - 4h",
+    metaDescription:
+      "Taxi Niš - Novi Sad ☎ 19711 - Fiksna cena u cenovniku. Udoban prevoz od Niša do Novog Sada, vožnja od vrata do vrata, dostupni 24/7.",
+    intro:
+      "Za poslovne sastanke, fakultet, događaje ili porodične posete, Cool Taxi Niš vas vozi do Novog Sada udobno i bez presedanja.",
+    paragraphs: [
+      "Relacija Niš - Novi Sad duga je oko 340 kilometara i traje otprilike tri i po do četiri sata, u zavisnosti od saobraćaja. Cena je fiksna i nalazi se u cenovniku, bez doplate za prtljag.",
+      "Hibridna i električna vozila obezbeđuju udobnu vožnju na dugoj relaciji, a vozači biraju najbržu rutu.",
+      "Rezervišite vožnju unapred pozivom na 19711 ili 065/97 197 11 - dostupni smo 24/7.",
     ],
   },
 ];

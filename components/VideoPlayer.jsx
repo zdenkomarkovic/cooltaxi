@@ -7,50 +7,51 @@ export default function VideoPlayer() {
   const [isInView, setIsInView] = useState(false);
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true); // Video je u vidnom delu ekrana
-        } else {
-          setIsInView(false); // Video nije u vidnom delu ekrana
-        }
-      },
-      {
-        threshold: 0.5, // Video mora biti 50% vidljiv da bi počeo
-      }
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.5 }
     );
-
-    if (videoRef.current) {
-      observer.observe(videoRef.current);
-    }
-
-    return () => {
-      if (videoRef.current) {
-        observer.unobserve(videoRef.current);
-      }
-    };
+    observer.observe(video);
+    return () => observer.unobserve(video);
   }, []);
 
   useEffect(() => {
-    if (videoRef.current) {
-      if (isInView) {
-        videoRef.current.play(); // Pokreni video
-      } else {
-        videoRef.current.pause(); // Pauzira video kada nije u vidnom delu
-      }
+    const video = videoRef.current;
+    if (!video) return;
+    if (isInView) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
     }
   }, [isInView]);
 
   return (
-    <div className="container mb-10 md:mb-20 mx-auto space-y-6 md:space-y-12 text-center">
-      <h2 className="px-2 text-2xl  md:text-3xl">
-        Centrala <span className="text-cool-green  font-bold"> Cool taxi</span>{" "}
-        radi 24/7 Dostupna nasim musterijama tokom celog dana i noci
-      </h2>
-      <video ref={videoRef} controls width="100%" loop muted preload="none" loading="lazy">
-        <source src="/South6015_V1-0081.mp4" type="video/mp4" />
-        Vaš pretraživač ne podržava video tag.
-      </video>
-    </div>
+    <section className="bg-gray-50 pb-16 pt-4 lg:pb-24">
+      <div className="container mx-auto px-4 text-center lg:px-10">
+        <h2 className="mx-auto max-w-3xl text-2xl font-bold tracking-tight text-ink lg:text-4xl">
+          Centrala <span className="text-cool-green-dark">Cool Taxi</span> radi
+          24/7
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-lg text-gray-600">
+          Dostupna našim mušterijama tokom celog dana i noći.
+        </p>
+        <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-3xl bg-ink shadow-soft">
+          <video
+            ref={videoRef}
+            controls
+            loop
+            muted
+            playsInline
+            preload="none"
+            className="w-full"
+          >
+            <source src="/South6015_V1-0081.mp4" type="video/mp4" />
+            Vaš pretraživač ne podržava video tag.
+          </video>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -266,68 +266,82 @@ export default async function BlogPostPage({ params }) {
         }}
       />
 
-      <div className="container mx-auto px-4 py-24">
-        <div className="max-w-4xl mx-auto">
-        <nav className="mb-8">
-          <Link href="/blog" className="text-cool-green hover:underline">
-            ← Nazad na blog
-          </Link>
-        </nav>
+      <div className="container mx-auto px-4 pb-20 pt-24 lg:px-10 lg:pt-28">
+        <div className="mx-auto max-w-3xl">
+          <nav className="mb-8">
+            <Link
+              href="/blog"
+              className="font-semibold text-cool-green-dark hover:underline"
+            >
+              ← Nazad na blog
+            </Link>
+          </nav>
 
-        <article>
-          <header className="mb-8">
-            <div className="mb-4">
-              <span className="bg-cool-green text-white px-3 py-1 rounded-full text-sm font-semibold">
-                {post.category}
-              </span>
-              <span className="text-gray-500 text-sm ml-4">
-                {new Date(post.date).toLocaleDateString('sr-RS')} • {post.readTime}
-              </span>
+          <article>
+            <header className="mb-10">
+              <div className="mb-4 flex flex-wrap items-center gap-3">
+                <span className="rounded-full bg-mint px-3 py-1 text-sm font-semibold text-cool-green-dark">
+                  {post.category}
+                </span>
+                <span className="text-sm text-gray-500">
+                  {new Date(post.date).toLocaleDateString("sr-RS")} •{" "}
+                  {post.readTime}
+                </span>
+              </div>
+
+              <h1 className="text-3xl font-bold tracking-tight text-ink lg:text-5xl">
+                {post.title}
+              </h1>
+
+              <p className="mt-5 text-xl leading-relaxed text-gray-600">
+                {post.excerpt}
+              </p>
+            </header>
+
+            <div className="article mb-14">
+              <div dangerouslySetInnerHTML={{ __html: post.content }} />
             </div>
-            
-            <h1 className="text-3xl lg:text-5xl font-bold mb-4 text-gray-900">
-              {post.title}
-            </h1>
-            
-            <p className="text-xl text-gray-600 mb-6">
-              {post.excerpt}
-            </p>
-          </header>
 
-          <div className="prose prose-lg max-w-none mb-12">
-            <div dangerouslySetInnerHTML={{ __html: post.content }} />
-          </div>
+            <div className="mb-14 rounded-3xl bg-gradient-to-br from-cool-green-dark to-emerald-950 p-8 text-center text-white shadow-soft">
+              <p className="text-2xl font-bold">Treba vam taxi u Nišu?</p>
+              <a
+                href="tel:19711"
+                className="btn mt-5 bg-white text-xl text-cool-green-dark hover:bg-green-50"
+              >
+                Pozovi 19711
+              </a>
+            </div>
 
-          <div className="border-t pt-8">
-            <h3 className="text-2xl font-bold mb-6">Srodni članci</h3>
-            <div className="grid md:grid-cols-3 gap-6">
-              {relatedPosts.map((relatedPost) => (
-                <Link
-                  key={relatedPost.slug}
-                  href={`/blog/${relatedPost.slug}`}
-                  className="block bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow"
-                >
-                  <div className="p-6">
-                    <span className="bg-cool-green text-white px-2 py-1 rounded text-xs font-semibold">
+            <div className="border-t border-gray-100 pt-10">
+              <h2 className="mb-6 text-2xl font-bold text-ink">
+                Srodni članci
+              </h2>
+              <div className="grid gap-5 md:grid-cols-3">
+                {relatedPosts.map((relatedPost) => (
+                  <Link
+                    key={relatedPost.slug}
+                    href={`/blog/${relatedPost.slug}`}
+                    className="card card-hover block p-5"
+                  >
+                    <span className="rounded-full bg-mint px-2.5 py-1 text-xs font-semibold text-cool-green-dark">
                       {relatedPost.category}
                     </span>
-                    <h4 className="text-lg font-semibold mt-2 mb-2 text-gray-900">
+                    <h3 className="mt-3 text-lg font-semibold text-ink">
                       {relatedPost.title}
-                    </h4>
-                    <p className="text-gray-600 text-sm mb-3">
+                    </h3>
+                    <p className="mt-2 text-sm text-gray-600">
                       {relatedPost.excerpt}
                     </p>
-                    <span className="text-cool-green text-sm font-semibold">
+                    <span className="mt-3 inline-block text-sm font-semibold text-cool-green-dark">
                       Pročitaj više →
                     </span>
-                  </div>
-                </Link>
-              ))}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
-    </div>
     </>
   );
-} 
+}

@@ -16,9 +16,9 @@ const Hero = () => {
 
       <div className="absolute inset-0 bg-black bg-opacity-40 z-10 "></div>
 
-      {/* Mobile layout - sve na dnu */}
-      <div className="flex md:hidden flex-col justify-end items-center h-full container mx-auto px-[8px] pb-[40px] gap-[20px]">
-        <div className="text-gray-100 text-nowrap w-[230px] text-[17px] relative z-20 flex flex-col items-center">
+      {/* Zajednicki raspored: mobilni - sve na dnu, desktop - brojevi levo, h1 desno */}
+      <div className="flex flex-col justify-end items-center md:flex-row md:justify-between md:items-end h-full container mx-auto px-[8px] pb-[40px] gap-[20px] md:px-[40px] md:pb-[80px] md:gap-[40px]">
+        <div className="md:hidden text-gray-100 text-nowrap w-[230px] text-[17px] relative z-20 flex flex-col items-center">
           <a
             href="viber://contact?number=%2B381659719711"
             className="flex gap-3 items-center py-[5px] hover:scale-110 "
@@ -35,7 +35,7 @@ const Hero = () => {
           </a>
           <div className="w-full h-[2px] bg-cool-green"></div>
           <a
-            href="tel:+38119711"
+            href="tel:19711"
             className="flex gap-3 items-center py-[5px] hover:scale-110 "
           >
             <FaPhoneAlt className="bg-gray-100 rounded-full w-7 h-7 p-[3px] text-cool-green" />
@@ -72,18 +72,7 @@ const Hero = () => {
           <div className="w-full h-[2px] bg-cool-green"></div>
         </div>
 
-        <div className="relative z-20">
-          <h1 className="text-[32px] text-center px-[8px] leading-tight text-gray-100">
-            Taxi Niš | Taksi Niš 24/7 -{" "}
-            <span className="text-cool-green font-bold">Cool Taxi</span> taksi
-            sa tradicijom
-          </h1>
-        </div>
-      </div>
-
-      {/* Desktop layout - brojevi levo, h1 desno */}
-      <div className="hidden md:flex flex-row justify-between items-end h-full container mx-auto px-[40px] pb-[80px] gap-[40px]">
-        <div className="text-gray-100 text-nowrap w-[300px] lg:w-[430px] text-[24px] relative z-20 flex flex-col lg:gap-1">
+        <div className="hidden md:flex text-gray-100 text-nowrap w-[300px] lg:w-[430px] text-[24px] relative z-20 flex-col lg:gap-1">
           <a
             href="viber://contact?number=%2B381659719711"
             className="flex gap-3 items-center pl-[10px] py-[5px] lg:py-[5px] hover:scale-110 "
@@ -100,7 +89,7 @@ const Hero = () => {
           </a>
           <div className=" w-full mr-auto h-[2px] bg-cool-green"></div>
           <a
-            href="tel:+38119711"
+            href="tel:19711"
             className="flex gap-3 items-center pl-[10px] py-[5px] lg:py-[5px] mr-auto hover:scale-110 "
           >
             <FaPhoneAlt className="bg-gray-100 rounded-full w-9 h-9 p-[3px] text-cool-green" />
@@ -137,8 +126,8 @@ const Hero = () => {
           <div className="w-full mx-auto h-[2px] bg-cool-green"></div>
         </div>
 
-        <div className="relative z-20 flex-1 flex items-end">
-          <h1 className="text-[48px] lg:text-[72px] text-center px-[30px] leading-tight text-gray-100 w-full">
+        <div className="relative z-20 md:flex-1 md:flex md:items-end">
+          <h1 className="text-[32px] md:text-[48px] lg:text-[72px] text-center px-[8px] md:px-[30px] leading-tight text-gray-100 w-full">
             Taxi Niš | Taksi Niš 24/7 -{" "}
             <span className="text-cool-green font-bold">Cool Taxi</span> taksi
             sa tradicijom

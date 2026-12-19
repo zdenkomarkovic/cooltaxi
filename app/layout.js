@@ -1,8 +1,6 @@
 import localFont from "next/font/local";
-import { Inter } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"] });
+import ContactTracking from "../components/ContactTracking";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -16,30 +14,9 @@ const geistMono = localFont({
 });
 
 export const metadata = {
-  title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi ☎ 19711",
+  title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi | Poziv 19711",
   description:
     "Taxi Niš ☎ 19711 - Cool Taxi, najbrži taksi prevoz u Nišu 24/7. Hibridna vozila, fiksne cene, besplatan prtljag. Pozovite odmah 065/97 197 11! Taxi sa tradicijom od 2000.",
-  keywords: [
-    "taksi niš",
-    "cool taxi niš",
-    "taxi prevoz niš",
-    "taksi 24/7 niš",
-    "taxi aerodrom niš",
-    "taxi aerodrom",
-    "taksi beograd niš",
-    "taksi beograd aerodrom",
-    "ekološki taxi niš",
-    "hibridni taxi niš",
-    "taxi aplikacija niš",
-    "eko taxi",
-    "city-taxi",
-    "prvi taxi",
-    "prvi taksi",
-    "prvi taxi nis",
-    "prvi taksi nis",
-    "taxi niš cene",
-    "taksi cenovnik niš",
-  ],
   authors: [{ name: "Cool Taxi Niš" }],
   creator: "Cool Taxi Niš",
   publisher: "Cool Taxi Niš",
@@ -53,7 +30,7 @@ export const metadata = {
     canonical: "https://www.taxinis.rs/",
   },
   openGraph: {
-    title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi ☎ 19711",
+    title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi | Poziv 19711",
     description:
       "Najbrži taxi prevoz u Nišu! Hibridna vozila, fiksne cene, dostupni 24/7. Pozovite 19711 ili 065/97 197 11. Prvi taksi koji stiže!",
     url: "https://www.taxinis.rs",
@@ -61,8 +38,8 @@ export const metadata = {
     images: [
       {
         url: "/cool_logo.png",
-        width: 800,
-        height: 600,
+        width: 1675,
+        height: 1675,
         alt: "Cool Taxi Niš Logo",
       },
     ],
@@ -71,7 +48,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi ☎ 19711",
+    title: "Taxi Niš | Taksi Niš 24/7 - Cool Taxi | Poziv 19711",
     description:
       "Najbrži taxi prevoz u Nišu! Hibridna vozila, fiksne cene, dostupni 24/7. Pozovite 19711 ili 065/97 197 11.",
     images: ["/cool_logo.png"],
@@ -136,7 +113,7 @@ export default function RootLayout({ children }) {
               url: "https://www.taxinis.rs",
               logo: "https://www.taxinis.rs/logo.png",
               image: "https://www.taxinis.rs/logo.png",
-              telephone: ["+38119711", "+381659719711"],
+              telephone: ["+381659719711", "+381691971111", "+381603219711"],
               email: "office@cooltaxi.rs",
               address: {
                 "@type": "PostalAddress",
@@ -156,10 +133,6 @@ export default function RootLayout({ children }) {
               priceRange: "$$",
               serviceType: "Taxi Service",
               foundingDate: "2000",
-              founder: {
-                "@type": "Person",
-                name: "Cool Taxi Niš tim",
-              },
               areaServed: {
                 "@type": "City",
                 name: "Niš",
@@ -175,14 +148,6 @@ export default function RootLayout({ children }) {
                 "https://www.instagram.com/cool_taxi_nis/",
                 "https://www.tiktok.com/@cool.taxi.nis",
               ],
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.9",
-                reviewCount: "128",
-                bestRating: "5",
-                worstRating: "1",
-              },
-
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
                 name: "Taxi Usluge",
@@ -210,9 +175,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-white text-ink`}
       >
         {children}
+        <ContactTracking />
       </body>
     </html>
   );
