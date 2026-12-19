@@ -23,6 +23,8 @@ const FAQ = () => {
       question: "Koji su brojevi za poziv Cool Taxi Niš?",
       answer:
         "Možete nas pozvati na sledeće brojeve: 19711, 065/97 197 11 (MTS), 069/197 11 11 (Yettel), 060/32 197 11 (A1) ili putem Viber aplikacije.",
+      link: "/taksi-nis-broj-telefona",
+      linkText: "Svi brojevi telefona",
     },
     {
       question: "Da li imate aplikaciju za naručivanje?",

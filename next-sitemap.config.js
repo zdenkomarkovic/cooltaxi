@@ -5,6 +5,7 @@
 const DEFAULT_LASTMOD = "2026-12-02";
 const lastmodByPath = {
   "/": "2026-12-19",
+  "/taksi-nis-broj-telefona": "2026-12-19",
   "/blog/taxi-aerodrom-nis-konstantin-veliki": "2026-12-19",
   "/blog/taxi-nis-skoplje-sofija": "2026-12-19",
   "/blog/cenovnik-taxi-nis-kako-se-racuna-cena": "2026-12-19",

@@ -5,6 +5,9 @@ const MAPS_URL =
   "https://www.google.com/maps/place/COOL+D.O.O./@43.3274182,21.9035638,17z/data=!3m1!4b1!4m6!3m5!1s0x4755b0c9362cd831:0x36b51b92ffce100!8m2!3d43.3274182!4d21.9035638!16s%2Fg%2F11h6s251pr";
 
 // Prave recenzije sa Google profila (ocena 5/5), tekst preuzet bez izmena sadrzaja.
+const REVIEW_URL =
+  "https://search.google.com/local/writereview?placeid=ChIJMdgsNsmwVUcRAOH8L7lRawM";
+
 const reviews = [
   {
     name: "Goran Andrejević Stoilkov",
@@ -62,7 +65,16 @@ const Recenzije = () => {
           ))}
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
+          <a
+            href={REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+          >
+            <FaStar className="text-accent" />
+            Ostavite recenziju
+          </a>
           <a
             href={MAPS_URL}
             target="_blank"

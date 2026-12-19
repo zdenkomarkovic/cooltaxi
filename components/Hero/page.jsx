@@ -90,6 +90,12 @@ const Hero = () => {
                 {n.label}
               </a>
             ))}
+            <Link
+              href="/taksi-nis-broj-telefona"
+              className="inline-flex items-center gap-2 px-2 py-2 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+            >
+              Svi brojevi telefona
+            </Link>
           </div>
         </div>
       </section>

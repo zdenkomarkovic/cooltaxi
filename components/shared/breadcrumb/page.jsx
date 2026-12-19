@@ -11,6 +11,7 @@ const Breadcrumb = () => {
     '/': 'Početna',
     '/cenovnik': 'Cenovnik',
     '/blog': 'Blog',
+    '/taksi-nis-broj-telefona': 'Broj telefona',
     '/destinacije': 'Destinacije',
     '/destinacije/beograd': 'Beograd',
     '/destinacije/beograd-aerodrom': 'Beograd Aerodrom',

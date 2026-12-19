@@ -4,7 +4,7 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/private/", "/api/"],
+        disallow: ["/private/", "/api/", "/recenzija"],
       },
     ],
     sitemap: "https://www.taxinis.rs/sitemap.xml",

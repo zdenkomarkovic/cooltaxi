@@ -144,6 +144,9 @@ const Footer = () => {
             <Link href="/blog" className="hover:text-white">
               Blog
             </Link>
+            <Link href="/taksi-nis-broj-telefona" className="hover:text-white">
+              Broj telefona
+            </Link>
           </nav>
           <div className="flex flex-col gap-1 md:items-end">
             <p>
